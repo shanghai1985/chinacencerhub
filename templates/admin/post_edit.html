@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>{{ '编辑文章' if post else '新文章' }}</h1>
+<form method="post" enctype="multipart/form-data" class="form">
+  <div class="grid3">
+    <div><label>Slug</label><input name="slug" value="{{ post.slug if post else '' }}"></div>
+    <div><label>日期</label><input name="date" type="date" value="{{ post.date if post else '2026-06-30' }}"></div>
+    <div><label>分类</label><select name="category_id">
+      {% for c in cats %}<option value="{{ c.id }}" {% if post and post.category_id == c.id %}selected{% endif %}>{{ c.slug }}</option>{% endfor %}
+    </select></div>
+    <div><label>作者</label><input name="author" value="{{ post.author if post else '' }}"></div>
+    <div><label>阅读分钟</label><input name="read_min" type="number" value="{{ post.read_min if post else 1 }}"></div>
+    <div><label>排序(大在前)</label><input name="sort" type="number" value="{{ post.sort if post else 0 }}"></div>
+  </div>
+  <div class="grid2">
+    <div><label>封面图 URL</label><input name="image" value="{{ post.image if post else '' }}" placeholder="/static/img/xxx.webp"></div>
+    <div><label>或上传封面</label><input type="file" name="img_file" accept="image/*"></div>
+  </div>
+  <div class="grid2">
+    <div><label>视频 URL（可选，外部或站内路径）</label><input name="vid_url" value="{{ post.video if post and post.video and post.video.startswith('http') else '' }}" placeholder="https://..."></div>
+    <div><label>或上传视频（mp4/webm/mov，≤500MB）</label><input type="file" name="vid_file" accept="video/mp4,video/webm,video/quicktime"></div>
+  </div>
+  {% if post and post.video and not post.video.startswith('http') %}<p class="hint">当前视频：<code>{{ post.video }}</code>（如需更换请重新上传）</p>{% endif %}
+  <div class="checks">
+    <label><input type="checkbox" name="featured" {% if post and post.featured %}checked{% endif %}> 精选（Featured 区展示）</label>
+    <label><input type="checkbox" name="active" {% if (not post) or post.active %}checked{% endif %}> 发布中</label>
+  </div>
+  <fieldset><legend>多语言内容</legend>
+    <div class="langtabs">
+    {% for L in langs %}
+      <div class="langcol">
+        <h3>{{ L }}</h3>
+        <label>标题</label><input name="title_{{ L }}" value="{{ i18ns[L].title if L in i18ns else '' }}">
+        <label>摘要</label><textarea name="excerpt_{{ L }}" rows="2">{{ i18ns[L].excerpt if L in i18ns else '' }}</textarea>
+        <label>正文（空行分段）</label><textarea name="body_{{ L }}" rows="10">{{ i18ns[L].body if L in i18ns else '' }}</textarea>
+      </div>
+    {% endfor %}
+    </div>
+  </fieldset>
+  <button class="btn" type="submit">保存</button>
+  <a class="btn ghost" href="/admin/posts">返回</a>
+</form>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>语言</h1>
+<table>
+  <tr><th>代码</th><th>名称</th><th>状态</th><th></th></tr>
+  {% for r in rows %}
+  <tr><td><b>{{ r.code }}</b></td><td>{{ r.name }}</td><td>{{ '启用' if r.active else '停用' }}</td>
+    <td class="ops"><form method="post"><input type="hidden" name="action" value="toggle"><input type="hidden" name="code" value="{{ r.code }}"><button class="del">{{ '停用' if r.active else '启用' }}</button></form></td>
+  </tr>
+  {% endfor %}
+</table>
+<form method="post" class="form addrow">
+  <input type="hidden" name="action" value="add">
+  <input name="code" placeholder="代码 如 ja" required>
+  <input name="name" placeholder="名称 如 日本語" required>
+  <button class="btn" type="submit">添加语言</button>
+</form>
+<p class="tip">新语言添加后需"启用"，然后到文章/分类/文案/词条页补翻译。</p>
+{% endblock %}

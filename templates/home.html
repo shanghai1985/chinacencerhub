@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="wrap home">
+  <div class="col-left">
+    <section class="bio reveal">
+      <img class="avatar" src="{{ s('avatar') }}" alt="avatar">
+      <h1 class="bio-h" style="{{ sstyle('bio_heading') }}">{{ s('bio_heading').replace('\n','<br>')|safe }}</h1>
+      <p class="bio-p" style="{{ sstyle('bio_text') }}">{{ s('bio_text') }}</p>
+    </section>
+    <section id="newsletter" class="nl reveal">
+      <h2 style="{{ sstyle('nl_heading') }}">{{ s('nl_heading') }}</h2>
+      <form action="/subscribe" method="post" class="nl-form">
+        <input type="email" name="email" placeholder="{{ t('email_ph') }}" required>
+        <button type="submit">{{ t('subscribe') }}</button>
+      </form>
+      <p class="nl-hint" style="{{ sstyle('nl_hint') }}">{{ s('nl_hint') }}</p>
+    </section>
+    <section id="contact" class="contact reveal">
+      <h2>{% if lang == 'zh' %}联系方式{% else %}Contact{% endif %}</h2>
+      {% if s('contact_email') %}<a class="ct-item" href="mailto:{{ s('contact_email') }}">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        <span>{{ s('contact_email') }}</span></a>{% endif %}
+      {% if s('contact_fb') %}<a class="ct-item" href="{{ s('contact_fb') }}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.6H7.5V14h2.8v8h3.2z"/></svg>
+        <span>Facebook</span></a>{% endif %}
+      {% if s('contact_tiktok') %}<a class="ct-item" href="{{ s('contact_tiktok') }}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19.6 7.1a5.7 5.7 0 0 1-3.4-1.9A5.7 5.7 0 0 1 14.8 2h-3.2v12.9a3 3 0 1 1-2.1-2.9V8.7a6.3 6.3 0 1 0 5.4 6.2V9.4a8.9 8.9 0 0 0 4.7 1.3V7.1z"/></svg>
+        <span>TikTok</span></a>{% endif %}
+      {% if s('contact_wechat') %}<div class="ct-item ct-static">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8.7 4C4.9 4 1.8 6.6 1.8 9.9c0 1.9 1 3.5 2.7 4.6l-.7 2.2 2.5-1.3c.8.2 1.6.4 2.4.4h.4a5.5 5.5 0 0 1-.2-1.5c0-3.1 2.9-5.6 6.4-5.6h.4C15 6.2 12.2 4 8.7 4zM6.4 7.3a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.7 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.3 10c-3.2 0-5.8 2.2-5.8 4.9 0 2.7 2.6 4.9 5.8 4.9.7 0 1.3-.1 1.9-.3l2.1 1.1-.6-1.8a4.9 4.9 0 0 0 2.3-4c0-2.6-2.6-4.8-5.7-4.8zm-1.9 2.7a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.8 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/></svg>
+        <span>{{ s('contact_wechat') }}</span>
+        {% if s('contact_wechat_qr') %}<img class="ct-qr" src="{{ s('contact_wechat_qr')|mediaurl }}" alt="WeChat QR">{% endif %}
+      </div>{% endif %}
+    </section>
+  </div>
+  <div class="col-right">
+    <section id="featured" class="sec">
+      <div class="sec-head reveal">
+        <h2 class="sec-h"><i class="dot"></i>{{ t('featured') }}</h2>
+        <a class="viewall" href="/blog">{{ t('view_all') }} →</a>
+      </div>
+      <div class="cards">
+        {% for c in feat %}
+        <div class="card feat reveal">
+          <div class="date"><span class="mon">{{ date_parts(c.post.date)[0] }}</span><span class="day">{{ date_parts(c.post.date)[1] }}</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/{{ c.post.slug }}">{{ c.title }}</a></h3>
+            <p class="c-exc">{{ c.excerpt }}</p>
+            <div class="c-meta">{% if c.post.author %}<span class="by">{{ t('by') }} {{ c.post.author }}</span><span class="sep">/</span>{% endif %}<a class="cat" href="/category/{{ c.cat_slug }}">{{ c.cat_name }}</a><span class="sep">/</span><span>{{ c.post.read_min }} {{ t('read') }}</span></div>
+          </div>
+          <div class="c-img"><img src="{{ c.post.image|mediaurl }}" alt="" loading="lazy"></div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="recent" class="sec">
+      <div class="sec-head reveal">
+        <h2 class="sec-h"><i class="dot"></i>{{ t('recent') }}</h2>
+        <a class="viewall" href="/blog">{{ t('view_all') }} →</a>
+      </div>
+      <div class="cards">
+        {% for c in recent %}
+        <div class="card reveal">
+          <div class="date"><span class="mon">{{ date_parts(c.post.date)[0] }}</span><span class="day">{{ date_parts(c.post.date)[1] }}</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/{{ c.post.slug }}">{{ c.title }}</a></h3>
+            <p class="c-exc">{{ c.excerpt }}</p>
+            <div class="c-meta">{% if c.post.author %}<span class="by">{{ t('by') }} {{ c.post.author }}</span><span class="sep">/</span>{% endif %}<a class="cat" href="/category/{{ c.cat_slug }}">{{ c.cat_name }}</a><span class="sep">/</span><span>{{ c.post.read_min }} {{ t('read') }}</span></div>
+          </div>
+          <div class="c-img small"><img src="{{ c.post.image|mediaurl }}" alt="" loading="lazy"></div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="categories" class="sec">
+      <div class="sec-head reveal"><h2 class="sec-h"><i class="dot"></i>{{ t('categories') }}</h2></div>
+      <div class="cat-grid">
+        {% for c in cats %}
+        <a class="cat-card reveal" href="/category/{{ c.c.slug }}">
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.descr }}</p>
+          <span class="cat-go">→</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</main>
+{% endblock %}

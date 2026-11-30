@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>界面词条</h1>
+<p class="tip">导航、按钮、区块标题等界面文字。加新语言后在这里补翻译。</p>
+<form method="post" class="form">
+<table class="ui-table">
+  <tr><th>Key</th>{% for L in langs %}<th>{{ L }}</th>{% endfor %}</tr>
+  {% for k in keys %}
+  <tr><td class="k">{{ k }}</td>
+    {% for L in langs %}<td><input name="{{ k }}__{{ L }}" value="{{ vals[k].get(L, '') }}"></td>{% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+<button class="btn" type="submit">保存全部</button>
+</form>
+{% endblock %}

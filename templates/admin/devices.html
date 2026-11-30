@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>设备管理</h1>
+<p style="font-size:13px;color:var(--muted);margin:6px 0 18px">管理「设备相关」页的 10 种设备：图片、概述、相关文章；点「编辑」可为每个小项目填写详细介绍并挂载文章。</p>
+<table class="tbl">
+  <thead><tr><th>设备</th><th>标识</th><th>图片</th><th>关联文章</th><th>排序</th><th>状态</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><b>{{ r.names.get(langs[0], r.slug) }}</b>{% if langs|length>1 %}<br><span style="font-size:11px;color:var(--muted)">{{ r.names.get(langs[1],'') }}</span>{% endif %}</td>
+      <td><code>{{ r.slug }}</code></td>
+      <td>{% if r.image %}<img src="{{ r.image }}" style="width:48px;height:48px;object-fit:cover;border-radius:8px">{% else %}<span style="color:var(--muted)">未上传</span>{% endif %}</td>
+      <td>{{ r.posts }} 篇</td>
+      <td>{{ r.sort }}</td>
+      <td>{{ '启用' if r.active else '停用' }}</td>
+      <td><a class="btn ghost" href="/admin/devices/{{ r.id }}/edit">编辑</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

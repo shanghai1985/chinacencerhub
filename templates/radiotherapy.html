@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{% if lang == 'zh' %}放疗科普{% else %}Radiotherapy Guide{% endif %} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="cats-page ab31 rt31">
+
+  <!-- 面包屑 -->
+  <nav class="ab31-crumbs" aria-label="breadcrumb">
+    <a href="/">{{ t('home') }}</a><span>/</span>
+    <span class="ab31-crumb-cur">{% if lang == 'zh' %}放疗科普{% else %}Radiotherapy Guide{% endif %}</span>
+  </nav>
+
+  <!-- Hero -->
+  <div class="ab31-hero">
+    <h1>{% if lang == 'zh' %}放疗科普：写给患者与家属{% else %}Radiotherapy: A Guide for Patients and Families{% endif %}</h1>
+    <p>{% if lang == 'zh' %}放射治疗是治疗肿瘤的主要手段之一。这里有您在治疗前、中、后最需要了解的事：治疗如何进行、如何照护皮肤与身体、怎么吃、哪些是误区。内容整理自腾讯医典、科普中国专家访谈、北京协和医院与《中国肿瘤患者管理核心科普知识（2026）》等公开科普资料，仅供患者教育，具体请以您的主诊医生意见为准。{% else %}Radiotherapy is one of the main treatments for cancer. Here you will find what matters most before, during and after treatment: how treatment works, how to care for skin and body, what to eat, and common myths. Compiled from public patient-education materials; always follow your care team's advice.{% endif %}</p>
+  </div>
+
+  <!-- 专题文章 -->
+  <div class="rt31-sechead">
+    <h2>{% if lang == 'zh' %}专题文章{% else %}Guide Articles{% endif %}</h2>
+    <span class="ab31-sec-count">{{ cards | length }} {% if lang == 'zh' %}篇{% else %}articles{% endif %}</span>
+  </div>
+  <div class="cards">
+    {% for c in cards %}
+    <div class="card reveal">
+      <div class="date"><span class="mon">{{ date_parts(c.post.date)[0] }}</span><span class="day">{{ date_parts(c.post.date)[1] }}</span></div>
+      <div class="c-body">
+        <h3 class="c-title"><a class="stretched" href="/blog/{{ c.post.slug }}">{{ c.title }}</a></h3>
+        <p class="c-exc">{{ c.excerpt }}</p>
+        <div class="c-meta">{% if c.post.author %}<span class="by">{{ t('by') }} {{ c.post.author }}</span><span class="sep">/</span>{% endif %}<a class="cat" href="/radiotherapy">{% if lang == 'zh' %}放疗科普{% else %}Radiotherapy{% endif %}</a><span class="sep">/</span><span>{{ c.post.read_min }} {{ t('read') }}</span></div>
+      </div>
+      <div class="c-img small"><img src="{{ c.post.image|mediaurl }}" alt="" loading="lazy"></div>
+    </div>
+    {% else %}
+    <p class="empty">{{ t('no_posts') }}</p>
+    {% endfor %}
+  </div>
+
+  <!-- 常见问答（手风琴） -->
+  <div class="rt31-sechead rt31-faqhead">
+    <h2>{% if lang == 'zh' %}常见问答{% else %}Frequently Asked Questions{% endif %}</h2>
+    <span class="ab31-sec-count">{{ faqs | length }} {% if lang == 'zh' %}条{% else %}Q&amp;A{% endif %}</span>
+  </div>
+  <div class="rt31-faq">
+    {% for f in faqs %}
+    <details class="rt31-faq-item" {% if loop.first %}open{% endif %}>
+      <summary>{{ f.q }}<span class="rt31-faq-x"></span></summary>
+      <p>{{ f.a }}</p>
+    </details>
+    {% endfor %}
+  </div>
+
+  <p class="rt31-note">{% if lang == 'zh' %}本页内容仅供患者教育参考，不能替代医生的面诊与治疗建议。如有疑问，请咨询您的主诊医生或放疗科团队。{% else %}This page is for patient education only and is not a substitute for professional medical advice. Please consult your care team with any questions.{% endif %}</p>
+</main>
+{% endblock %}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520">
+<rect width="600" height="520" fill="#F4F7FB"/>
+<!-- 放疗线束（左上→躯干） -->
+<g stroke="#2563EB" stroke-width="2" stroke-linecap="round" opacity=".55">
+<line x1="96" y1="88" x2="258" y2="252"/>
+<line x1="78" y1="130" x2="248" y2="268"/>
+</g>
+<circle cx="278" cy="272" r="26" fill="none" stroke="#2563EB" stroke-width="1.6" opacity=".5"/>
+<circle cx="278" cy="272" r="14" fill="#2563EB" fill-opacity=".18"/>
+<!-- 人体轮廓（居中偏右） -->
+<g fill="none" stroke="#B9C6D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="330" cy="120" r="34"/>
+<line x1="330" y1="154" x2="330" y2="172"/>
+<path d="M293 176 Q330 166 367 176 L375 288 Q330 300 285 288 Z"/>
+<path d="M293 182 L262 278 L250 330"/>
+<path d="M367 182 L398 278 L410 330"/>
+<path d="M305 296 L299 400"/>
+<path d="M355 296 L361 400"/>
+</g>
+<!-- 各系统高亮点 -->
+<g stroke="#2563EB" stroke-width="1.6">
+<circle cx="330" cy="120" r="34" fill="#2563EB" fill-opacity=".14"/>
+<ellipse cx="316" cy="210" rx="10" ry="14" fill="#2563EB" fill-opacity=".16"/>
+<ellipse cx="344" cy="210" rx="10" ry="14" fill="#2563EB" fill-opacity=".16"/>
+<ellipse cx="330" cy="252" rx="13" ry="9" fill="#2563EB" fill-opacity=".14"/>
+<ellipse cx="308" cy="238" rx="7" ry="10" fill="#2563EB" fill-opacity=".14"/>
+<ellipse cx="352" cy="238" rx="7" ry="10" fill="#2563EB" fill-opacity=".14"/>
+</g>
+<!-- 细胞与粒子点缀 -->
+<g fill="none" stroke="#B9C6D4" stroke-width="1.8">
+<circle cx="140" cy="330" r="22"/>
+<circle cx="140" cy="330" r="9" fill="#2563EB" fill-opacity=".2"/>
+<circle cx="470" cy="140" r="16"/>
+<circle cx="470" cy="140" r="6" fill="#2563EB" fill-opacity=".2"/>
+</g>
+<g fill="#2563EB">
+<circle cx="112" cy="220" r="4" fill-opacity=".45"/>
+<circle cx="490" cy="300" r="4" fill-opacity=".45"/>
+<circle cx="430" cy="420" r="3.5" fill-opacity=".3"/>
+<circle cx="180" cy="430" r="3.5" fill-opacity=".3"/>
+<circle cx="520" cy="210" r="3" fill-opacity=".25"/>
+<circle cx="90" cy="400" r="3" fill-opacity=".25"/>
+</g>
+<!-- 医疗十字 -->
+<g transform="translate(500,428)" fill="#2563EB" fill-opacity=".7">
+<rect x="-4" y="-14" width="8" height="28" rx="2"/>
+<rect x="-14" y="-4" width="28" height="8" rx="2"/>
+</g>
+</svg>

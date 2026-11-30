@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="wrap sys-page">
+  <div class="col-left">
+    <section class="bio reveal">
+      <a class="sys-back" href="/categories">← {% if lang == 'zh' %}全部分类{% else %}All Systems{% endif %}</a>
+      <h1 class="bio-h sys-title">{{ title }}</h1>
+      <p class="bio-p sys-desc">{{ sub }}</p>
+      <p class="sys-count">{{ types|length }} {% if lang == 'zh' %}种癌症类型{% else %}cancer types{% endif %}</p>
+    </section>
+  </div>
+  <div class="col-right">
+    <section class="ab-sec reveal">
+      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if lang == 'zh' %}包含的癌症类型{% else %}Cancer Types in This System{% endif %}</h2></div>
+      <ul class="ab-list sys-list">
+        {% for t in types %}
+        <li class="ab-item">
+          <a class="ab-item-title" href="/cancer/{{ t.t.slug }}">
+            <span class="ab-item-no">{{ '%02d'|format(loop.index) }}</span>
+            <span class="ab-item-name">{{ t.name }}</span>
+            <span class="ab-item-go" aria-hidden="true">↗</span>
+          </a>
+          {% if t.blurb %}<p class="ab-list-b">{{ t.blurb }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% if cards %}
+    <section class="ab-sec reveal">
+      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if lang == 'zh' %}相关文章{% else %}Related Articles{% endif %}</h2></div>
+      <div class="cards">
+        {% for c in cards %}
+        <div class="card reveal">
+          <div class="date"><span class="mon">{{ date_parts(c.post.date)[0] }}</span><span class="day">{{ date_parts(c.post.date)[1] }}</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/{{ c.post.slug }}">{{ c.title }}</a></h3>
+            <p class="c-exc">{{ c.excerpt }}</p>
+          </div>
+          <div class="c-img small"><img src="{{ c.post.image }}" alt="" loading="lazy"></div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

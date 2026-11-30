@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="wrap">
+  <article class="post">
+    <a class="back" href="/blog">← {{ t('blog') }}</a>
+    <div class="p-meta">
+      <span class="p-date">{{ fmt_date(post.date) }}</span>
+      <span class="sep">/</span>
+      <a class="cat" href="/category/{{ cat_slug }}">{{ cat_name }}</a>
+      <span class="sep">/</span>
+      <span>{{ post.read_min }} {{ t('read') }}</span>
+    </div>
+    <h1 class="p-title">{{ title }}</h1>
+    <p class="p-exc">{{ excerpt }}</p>
+    {% if post.image %}<div class="p-hero"><img src="{{ post.image|mediaurl }}" alt=""></div>{% endif %}
+    {% if post.video %}
+    <div class="p-video">
+      {% if post.video.startswith('http') %}
+      <video controls preload="metadata" src="{{ post.video }}"></video>
+      {% else %}
+      <video controls preload="metadata" src="{{ post.video|mediaurl }}"></video>
+      {% endif %}
+    </div>
+    {% endif %}
+    <div class="p-body">
+      {% for para in (body or '').split('\n\n') %}{% if para.strip() %}<p>{{ para|rtbold }}</p>{% endif %}{% endfor %}
+    </div>
+    {% if rt_disclaimer %}
+    <div class="rt31-note">
+      {% if lang == 'zh' %}本文仅供患者教育与科普参考，不能替代医生的面诊与个体化治疗建议。具体治疗方案、检查安排与护理要求，请以您的主诊放疗团队意见为准。{% else %}This article is for patient education only and does not replace in-person medical consultation. Always follow the advice of your radiation oncology team.{% endif %}
+    </div>
+    {% endif %}
+    {% if related %}
+    <div class="rule"></div>
+    <section class="sec">
+      <div class="sec-head"><h2 class="sec-h"><i class="dot"></i>{{ cat_name }}</h2><a class="viewall" href="/category/{{ cat_slug }}">{{ t('view_all') }} →</a></div>
+      <div class="cards">
+        {% for c in related %}
+        <a class="card reveal" href="/blog/{{ c.post.slug }}">
+          <div class="date"><span class="mon">{{ date_parts(c.post.date)[0] }}</span><span class="day">{{ date_parts(c.post.date)[1] }}</span></div>
+          <div class="c-body"><h3 class="c-title">{{ c.title }}</h3><p class="c-exc">{{ c.excerpt }}</p></div>
+          <div class="c-img small"><img src="{{ c.post.image|mediaurl }}" alt="" loading="lazy"></div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </article>
+</main>
+{% endblock %}

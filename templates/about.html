@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ t('about') }} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="wrap home about-page">
+  <div class="col-left">
+    <section class="bio reveal">
+      <img class="avatar" src="{{ s('avatar') }}" alt="avatar">
+      <h1 class="bio-h ab-title" style="{{ sstyle('about_heading') }}">{{ t('ab_title') }}</h1>
+      <p class="bio-p ab-bio" style="{{ sstyle('about_body') }}">{{ t('ab_bio') }}</p>
+    </section>
+  </div>
+  <div class="col-right">
+    {% for d in devices %}
+    <section class="ab-sec reveal" id="eq-{{ d.slug }}">
+      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{{ t('dev_' ~ d.slug ~ '_h') }}</h2></div>
+      {% if dev_imgs.get(d.slug) %}
+      <figure class="ab-dev-photo"><img src="{{ dev_imgs[d.slug] }}" alt="{{ t('dev_' ~ d.slug ~ '_h') }}" loading="lazy"></figure>
+      {% endif %}
+      <p class="ab-desc">{{ t('dev_' ~ d.slug ~ '_d') }}</p>
+      <ul class="ab-list">
+        {% for n in range(1,6) %}
+        <li class="ab-item">
+          <a class="ab-item-title" href="/equipment/{{ d.slug }}/item/{{ n }}">
+            <span class="ab-item-no">{{ '%02d'|format(n) }}</span>
+            <span class="ab-item-name">{{ t('dev_' ~ d.slug ~ '_' ~ n ~ '_t') }}</span>
+            <span class="ab-item-go" aria-hidden="true">↗</span>
+          </a>
+          <p class="ab-list-b">{{ t('dev_' ~ d.slug ~ '_' ~ n ~ '_b') }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+      <a class="ab-more" href="/equipment/{{ d.slug }}">{{ t('dev_more') }} <span aria-hidden="true">↗</span></a>
+    </section>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>订阅者</h1>
+<table>
+  <tr><th>#</th><th>邮箱</th><th>时间</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.id }}</td><td>{{ r.email }}</td><td>{{ r.ts }}</td></tr>
+  {% else %}
+  <tr><td colspan="3">还没有人订阅</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

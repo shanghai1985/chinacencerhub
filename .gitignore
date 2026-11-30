@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+server.log
+perspective.db
+site-check-report*
+nohup.out
+edge-profile/
+_agents-skills/
+codex-review/*.log

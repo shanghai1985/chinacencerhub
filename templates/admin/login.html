@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% block bare %}
+<div class="login-box">
+  <h1>Perspective 后台</h1>
+  {% with msgs = get_flashed_messages() %}{% if msgs %}<div class="msg">{{ msgs[0] }}</div>{% endif %}{% endwith %}
+  <form method="post">
+    <label>密码</label>
+    <input type="password" name="password" autofocus required>
+    <button type="submit">登录</button>
+  </form>
+  <p class="tip">默认密码 perspective2026，登录后在"站点文案"页可改</p>
+</div>
+{% endblock %}

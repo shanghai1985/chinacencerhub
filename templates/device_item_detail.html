@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — {{ t('dev_' ~ d.slug ~ '_h') }} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="wrap home item-page">
+  <!-- 左侧固定：返回 + 同设备小项目导航 -->
+  <div class="col-left">
+    <aside class="item-nav reveal">
+      <a class="eq-back" href="/about">← {{ t('about') }}</a>
+      {% if img %}
+      <figure class="item-nav-photo"><img src="{{ img }}" alt="{{ t('dev_' ~ d.slug ~ '_h') }}"></figure>
+      {% endif %}
+      <p class="item-nav-crumb">{{ t('dev_' ~ d.slug ~ '_h') }}</p>
+      <ul class="item-nav-list">
+        {% for s in siblings %}
+        <li><a href="/equipment/{{ d.slug }}/item/{{ s.n }}" class="{% if s.n == n %}on{% endif %}">
+          <span class="ab-item-no">{{ '%02d'|format(s.n) }}</span>{{ s.title }}
+        </a></li>
+        {% endfor %}
+      </ul>
+      <a class="item-nav-all" href="/equipment/{{ d.slug }}">{{ t('dev_more') }} <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+
+  <!-- 右侧滚动：标题 + 导语 + 详细内容 + 文章 -->
+  <div class="col-right">
+    <header class="item-hero reveal">
+      <div class="p-meta"><span class="p-date">{{ '%02d'|format(n) }}</span><span class="sep">/</span><span>{{ t('dev_' ~ d.slug ~ '_h') }}</span></div>
+      <h1 class="item-title">{{ title }}</h1>
+      <p class="item-lead">{{ lead }}</p>
+    </header>
+
+    {% if body %}
+    <section class="item-body reveal">
+      {% for para in body.split('\n\n') %}{% if para.strip() %}<p>{{ para }}</p>{% endif %}{% endfor %}
+    </section>
+    {% endif %}
+
+    {% if linked %}
+    <section class="item-articles reveal">
+      <div class="sec-head"><h2 class="sec-h"><i class="dot"></i>{{ t('dev_related') }}</h2><span class="item-count">{{ linked|length }}</span></div>
+      <div class="cards">
+        {% for c in linked %}
+        <a class="card reveal" href="/blog/{{ c.slug }}">
+          <div class="date"><span class="mon">{{ date_parts(c.date)[0] }}</span><span class="day">{{ date_parts(c.date)[1] }}</span></div>
+          <div class="c-body"><h3 class="c-title">{{ c.title }}</h3><p class="c-exc">{{ c.excerpt }}</p></div>
+          {% if c.image %}<div class="c-img small"><img src="{{ c.image }}" alt="" loading="lazy"></div>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- 上一篇 / 下一篇 -->
+    <nav class="item-pager reveal">
+      {% if n > 1 %}
+      <a class="pager-prev" href="/equipment/{{ d.slug }}/item/{{ n-1 }}">← {{ t('dev_' ~ d.slug ~ '_' ~ (n-1) ~ '_t') }}</a>
+      {% else %}<span></span>{% endif %}
+      {% if n < siblings|length %}
+      <a class="pager-next" href="/equipment/{{ d.slug }}/item/{{ n+1 }}">{{ t('dev_' ~ d.slug ~ '_' ~ (n+1) ~ '_t') }} →</a>
+      {% endif %}
+    </nav>
+  </div>
+</main>
+{% endblock %}

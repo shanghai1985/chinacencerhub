@@ -1,0 +1,71 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>站点文案</h1>
+<p style="font-size:13px;color:var(--muted);margin:6px 0 18px">文字内容可直接编辑；每项文字都可单独设置字体、颜色、大小（留“默认”即跟随网站主题）。</p>
+<style>
+  .sty-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:8px 0 4px}
+  .sty-row .sty-item{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .sty-row .sty-item label{font-size:11px;color:var(--muted)}
+  .sty-row .sty-item select,.sty-row .sty-item input[type=number]{width:auto;min-width:130px;padding:6px 9px;font-size:13px}
+  .sty-row .sty-item input[type=color]{width:46px;height:32px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+  .sty-row .sty-def{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);align-self:flex-end;padding-bottom:7px}
+  .sty-row .sty-def input{width:auto}
+  .font-preview{margin:2px 0 14px;padding:8px 12px;border-radius:8px;background:var(--pill);font-size:14px;line-height:1.5}
+  .lang-block{margin-top:12px}
+</style>
+<form method="post" class="form" enctype="multipart/form-data">
+  {% for k in keys %}
+    {% if k == 'avatar' %}
+      <fieldset><legend>{{ FIELD_LABELS.get(k, k) }}</legend>
+        <div class="frow"><label>头像 URL</label><input name="avatar__{{ langs[0] }}" value="{{ vals[k].get(langs[0], '') }}" style="max-width:520px">
+        <span class="inline">或上传：<input type="file" name="avatar_file" accept="image/*"></span></div>
+      </fieldset>
+    {% else %}
+    <fieldset><legend>{{ FIELD_LABELS.get(k, k) }}</legend>
+      {% for L in langs %}
+      <div class="lang-block">
+        <label class="lchip">{{ L }}</label>
+        {% set st = styles[k][L] %}
+        <textarea name="{{ k }}__{{ L }}" rows="{{ 3 if k in ['bio_heading','nl_heading','footer_text','logo_text','logo_sub'] else 5 }}">{{ vals[k].get(L, '') }}</textarea>
+        {% if k in TEXT_KEYS %}
+        <div class="sty-row">
+          <div class="sty-item">
+            <label>字体</label>
+            <select name="sty__{{ k }}__{{ L }}__font">
+              {% for fv, fn in FONT_OPTIONS %}
+              <option value="{{ fv }}" {% if st.font == fv %}selected{% endif %}>{{ fn }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="sty-item">
+            <label>颜色</label>
+            <input type="color" name="sty__{{ k }}__{{ L }}__color" value="{{ st.color if st.color else '#041626' }}">
+          </div>
+          <label class="sty-def"><input type="checkbox" name="sty__{{ k }}__{{ L }}__color_def" {% if not st.color %}checked{% endif %}> 默认颜色</label>
+          <div class="sty-item">
+            <label>大小 (px)</label>
+            <input type="number" name="sty__{{ k }}__{{ L }}__size" min="8" max="200" value="{{ st.size }}" placeholder="默认">
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+  {% endfor %}
+  <fieldset><legend>首页联系方式（邮箱 / Facebook / TikTok / 微信）</legend>
+    <div class="frow"><label>邮箱</label><input name="contact_email__{{ langs[0] }}" value="{{ vals['contact_email'].get(langs[0], '') }}" style="max-width:520px" placeholder="example@mail.com"></div>
+    <div class="frow"><label>Facebook 主页链接</label><input name="contact_fb__{{ langs[0] }}" value="{{ vals['contact_fb'].get(langs[0], '') }}" style="max-width:520px" placeholder="https://facebook.com/..."></div>
+    <div class="frow"><label>TikTok 主页链接</label><input name="contact_tiktok__{{ langs[0] }}" value="{{ vals['contact_tiktok'].get(langs[0], '') }}" style="max-width:520px" placeholder="https://tiktok.com/@..."></div>
+    <div class="frow"><label>微信号（显示文字）</label><input name="contact_wechat__{{ langs[0] }}" value="{{ vals['contact_wechat'].get(langs[0], '') }}" style="max-width:520px" placeholder="WeChat ID"></div>
+    <div class="frow"><label>微信二维码 URL</label><input name="contact_wechat_qr__{{ langs[0] }}" value="{{ vals['contact_wechat_qr'].get(langs[0], '') }}" style="max-width:520px" placeholder="/static/img/wechat-qr.png">
+      <span class="inline">或上传：<input type="file" name="wechat_qr_file" accept="image/*"></span></div>
+  </fieldset>
+  <fieldset><legend>媒体 CDN（Cloudflare，国内加速）</legend>
+    <div class="frow"><label>媒体基础 URL</label><input name="media_base_url__{{ langs[0] }}" value="{{ vals['media_base_url'].get(langs[0], '') }}" style="max-width:640px" placeholder="https://media.example.pages.dev（留空=使用本地）">
+    <p style="font-size:12px;color:#667">配置后，/static/img 与 /static/uploads 下的图片/视频将以此域名前缀输出（配合 site-data 导出与 Cloudflare 部署，解决国内访问 GitHub 不稳定问题）。</p></div>
+  </fieldset>
+  <fieldset><legend>修改后台密码</legend><input type="password" name="new_pass" placeholder="留空则不改"></fieldset>
+  <button class="btn" type="submit">保存全部</button>
+</form>
+{% endblock %}

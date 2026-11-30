@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dev_' ~ d.slug ~ '_h') }} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="wrap home about-page eq-detail">
+  <div class="col-left">
+    <section class="bio reveal">
+      <a class="eq-back" href="/about">← {{ t('about') }}</a>
+      {% if img %}
+      <figure class="eq-detail-photo"><img src="{{ img }}" alt="{{ t('dev_' ~ d.slug ~ '_h') }}"></figure>
+      {% endif %}
+      <h1 class="bio-h ab-title" style="{{ sstyle('about_heading') }}">{{ t('dev_' ~ d.slug ~ '_h') }}</h1>
+      <p class="bio-p ab-bio" style="{{ sstyle('about_body') }}">{{ t('dev_' ~ d.slug ~ '_d') }}</p>
+    </section>
+  </div>
+  <div class="col-right">
+    <section class="ab-sec reveal">
+      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{{ t('dev_points') }}</h2></div>
+      <ul class="ab-list">
+        {% for n in range(1,6) %}
+        <li><strong>{{ t('dev_' ~ d.slug ~ '_' ~ n ~ '_t') }}</strong><span class="ab-list-b">{{ t('dev_' ~ d.slug ~ '_' ~ n ~ '_b') }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% if linked %}
+    <section class="ab-sec reveal">
+      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{{ t('dev_related') }}</h2></div>
+      <ul class="ab-list">
+        {% for p in linked %}<li><a class="eq-post-link" href="/blog/{{ p.slug }}">{{ p.title }} <span aria-hidden="true">↗</span></a></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

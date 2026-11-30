@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Perspective 后台{% endblock %}</title>
+<link rel="stylesheet" href="/static/admin/admin.css">
+</head>
+<body>
+{% if session.admin %}
+<div class="shell">
+  <aside class="side">
+    <div class="side-logo">Perspective<span>后台</span></div>
+    <nav>
+      <a href="/admin" class="{% if request.path == '/admin' %}on{% endif %}">概览</a>
+      <a href="/admin/posts" class="{% if '/posts' in request.path %}on{% endif %}">文章</a>
+      <a href="/admin/categories" class="{% if '/categories' in request.path %}on{% endif %}">分类</a>
+      <a href="/admin/devices" class="{% if '/devices' in request.path %}on{% endif %}">设备相关</a>
+      <a href="/admin/settings" class="{% if '/settings' in request.path %}on{% endif %}">站点文案</a>
+      <a href="/admin/ui" class="{% if '/ui' in request.path %}on{% endif %}">界面词条</a>
+      <a href="/admin/languages" class="{% if '/languages' in request.path %}on{% endif %}">语言</a>
+      <a href="/admin/subscribers" class="{% if '/subscribers' in request.path %}on{% endif %}">订阅者</a>
+      <a href="/" target="_blank">查看站点 ↗</a>
+    </nav>
+  </aside>
+  <main class="main">
+    {% with msgs = get_flashed_messages() %}{% if msgs %}{% for m in msgs %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}{% endwith %}
+    {% block body %}{% endblock %}
+  </main>
+</div>
+{% else %}{% block bare %}{% endblock %}{% endif %}
+</body>
+</html>

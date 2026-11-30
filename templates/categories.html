@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}{{ t('categories') }} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="cats-page ab31">
+
+  <!-- 面包屑（对齐 cancer.org：Home > All About Cancer） -->
+  <nav class="ab31-crumbs" aria-label="breadcrumb">
+    <a href="/">{{ t('home') }}</a><span>/</span>
+    <span class="ab31-crumb-cur">{% if lang == 'zh' %}肿瘤全解析{% else %}All About Cancer{% endif %}</span>
+  </nav>
+
+  <!-- Hero：大标题 + 引言（译自 cancer.org/cancer.html） -->
+  <div class="ab31-hero">
+    <h1>{% if lang == 'zh' %}肿瘤全解析{% else %}All About Cancer{% endif %}</h1>
+    <p>{% if lang == 'zh' %}约三分之一的人，在一生中的某个时刻会确诊癌症。如果您刚被诊断，或者您关心的人正面临癌症，这里为您提供解答、指引与支持。您还可以在这里了解癌症的病因，以及如何降低患癌风险——或在癌症更容易治疗的早期发现它。分类与内容参考美国癌症协会（ACS）官方目录并译为中文。{% else %}About 1 in 3 people will be diagnosed with cancer in their lifetime. If you've been recently diagnosed, or know someone who has, we're here with answers, guidance, and support. You'll also learn about the causes of cancer and what you can do to lower your risk of getting cancer or find it early, when it's easier to treat. Based on the American Cancer Society's official cancer type directory.{% endif %}</p>
+  </div>
+
+  <!-- 查找肿瘤类型：搜索框 + 最常见肿瘤（对齐 cancer.org「Find your cancer type」） -->
+  <section class="ab31-find">
+    <div class="ab31-find-l">
+      <h2>{% if lang == 'zh' %}查找肿瘤类型{% else %}Find your cancer type{% endif %}</h2>
+      <div class="ab31-search">
+        <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2"/></svg>
+        <input id="ab31q" type="text" autocomplete="off"
+               placeholder="{% if lang == 'zh' %}输入癌种名称，即时筛选下方全部列表（中英文均可）{% else %}Type a cancer name to filter the list below{% endif %}">
+      </div>
+      <p class="ab31-hint">{% if lang == 'zh' %}如未找到您要查找的类型，它可能以其他名称收录。更多罕见肿瘤、特殊亚型与癌前病变，将在罕见肿瘤专题中补充。{% else %}If you don't see your type listed, it might be covered under a different name. Rare cancers, subtypes, and pre-cancers are covered in the rare cancers section.{% endif %}</p>
+      <a class="ab31-btn" href="#acs-types">{% if lang == 'zh' %}浏览全部肿瘤类型{% else %}Explore Cancer Types{% endif %}</a>
+    </div>
+    <div class="ab31-find-r">
+      <h2>{% if lang == 'zh' %}最常见肿瘤{% else %}Most common cancers{% endif %}</h2>
+      <ul class="ab31-common">
+        {% for c in common %}
+        <li><a href="/cancer/{{ c.slug }}">{{ c.name }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="ab31-all" href="#acs-types">{% if lang == 'zh' %}查看全部 {{ total_types }} 种肿瘤类型{% else %}All {{ total_types }} cancer types{% endif %}</a>
+    </div>
+  </section>
+
+  <div id="ab31-none" class="ab31-none" hidden>
+    {% if lang == 'zh' %}没有匹配的癌种，请换个关键词试试。{% else %}No matching cancer type. Try another keyword.{% endif %}
+  </div>
+
+  <!-- 按身体系统浏览：分区块卡片网格（对齐 cancer.org 各主题区块） -->
+  <div id="acs-types" class="ab31-types">
+    {% for c in systems %}
+    <section class="ab31-sec" data-sec>
+      <div class="ab31-sec-head">
+        <a class="ab31-sec-img" href="/category/{{ c.slug }}"><img src="{{ c.img|mediaurl }}" alt="" loading="lazy"></a>
+        <div class="ab31-sec-meta">
+          <h2><a href="/category/{{ c.slug }}">{{ c.name }}</a></h2>
+          {% if c.descr %}<p>{{ c.descr }}</p>{% endif %}
+        </div>
+        <span class="ab31-sec-count">{{ c.count }} {% if lang == 'zh' %}种癌症{% else %}cancer types{% endif %}</span>
+      </div>
+      <div class="ab31-cards">
+        {% for ty in c.types %}
+        <a class="ab31-card" href="/cancer/{{ ty.slug }}" data-search="{{ ty.name }} {{ ty.en }}">
+          <span class="ab31-card-t">{{ ty.name }}</span>
+          {% if ty.blurb %}<span class="ab31-card-d">{{ ty.blurb }}</span>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+      <a class="ab31-sec-more" href="/category/{{ c.slug }}">{% if lang == 'zh' %}探索{{ c.name }}{% else %}Explore {{ c.name }}{% endif %}</a>
+    </section>
+    {% endfor %}
+  </div>
+
+  <!-- 年轻人群癌症（对齐 cancer.org「Coping and Survivorship」中的两个专题卡片） -->
+  {% if yp_cards %}
+  <section class="ab31-sec ab31-yp" data-sec>
+    <div class="ab31-sec-head">
+      <div class="ab31-sec-meta">
+        <h2>{% if lang == 'zh' %}年轻人群癌症{% else %}Cancer in Younger People{% endif %}</h2>
+        <p>{% if lang == 'zh' %}儿童与青少年、年轻成人所患的癌症类型与诊疗需求有其特殊性，ACS 设有专门专题。{% else %}Cancers in children and in adolescents & young adults have unique types and care needs, covered by dedicated ACS topics.{% endif %}</p>
+      </div>
+      <span class="ab31-sec-count">{{ yp_cards | length }} {% if lang == 'zh' %}个专题{% else %}topics{% endif %}</span>
+    </div>
+    <div class="ab31-yp-grid">
+      {% for y in yp_cards %}
+      <a class="ab31-yp-card" href="/cancer/{{ y.slug }}" data-search="{{ y.name }} {{ y.en }}">
+        <span class="ab31-yp-img"><img src="{{ y.img|mediaurl }}" alt="" loading="lazy"></span>
+        <span class="ab31-yp-body">
+          <span class="ab31-card-t">{{ y.name }}</span>
+          <span class="ab31-card-d">{{ y.blurb }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+<script>
+(function () {
+  var q = document.getElementById('ab31q');
+  if (!q) return;
+  var none = document.getElementById('ab31-none');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('#acs-types .ab31-sec, .ab31-yp'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-search]'));
+  q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase();
+    if (!v) {
+      cards.forEach(function (c) { c.hidden = false; });
+      secs.forEach(function (s) { s.hidden = false; });
+      none.hidden = true;
+      return;
+    }
+    var hits = 0;
+    cards.forEach(function (c) {
+      var ok = (c.getAttribute('data-search') || '').toLowerCase().indexOf(v) !== -1;
+      c.hidden = !ok;
+      if (ok) hits++;
+    });
+    secs.forEach(function (s) {
+      var vis = s.querySelector('[data-search]:not([hidden])');
+      s.hidden = !vis;
+    });
+    none.hidden = hits > 0;
+  });
+})();
+</script>
+{% endblock %}

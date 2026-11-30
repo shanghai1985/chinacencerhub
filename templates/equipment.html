@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ t('equipment') }} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="wrap eq-page">
+  <header class="eq-head reveal">
+    <h1 class="eq-title" style="{{ sstyle('about_heading') }}">{{ heading }}</h1>
+    <p class="eq-lead">{{ t('equipment_lead') }}</p>
+  </header>
+
+  <div class="eq-list">
+    {% for e in eqs %}
+    <article class="eq-card reveal" id="eq-{{ e.slug }}">
+      <div class="eq-media">
+        {% if e.image %}
+        <img src="{{ e.image }}" alt="{{ e.name }}">
+        {% else %}
+        <div class="eq-photo-ph"><span>{{ t('equipment_photo_ph') }}</span></div>
+        {% endif %}
+      </div>
+      <div class="eq-main">
+        <h2 class="eq-name">{{ e.name }}</h2>
+        <p class="eq-desc">{{ e.descr }}</p>
+        {% if e.posts %}
+        <div class="eq-posts">
+          <h3 class="eq-posts-h">{{ t('equipment_related') }}</h3>
+          <ul class="eq-post-list">
+            {% for p in e.posts %}
+            <li><a href="/blog/{{ p.slug }}">{{ p.title }} <span class="eq-go">↗</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

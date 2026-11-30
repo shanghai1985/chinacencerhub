@@ -1,0 +1,242 @@
+Perspective 网站 — V11.30.11.08 版本（SEO 修复：meta description 全覆盖 + 标题层级修正）
+================================
+打包时间：2026-11-30 11:08
+
+【V11.30.11.08 相对 V11.30.10.49（=V3.3）的变化】
+1. 全站 SEO meta description 覆盖（修复体检发现的 246 页缺 description）：
+   - app.py 新增 inject_meta_desc 上下文处理器：按路径与语言自动生成
+     description——首页用 logo_sub；/blog/<slug> 用文章摘要；/cancer/<slug>
+     用癌种 blurb；/category/<slug> 用系统 descr；/blog、/categories、
+     /radiotherapy、/equipment、/about 各配专属文案（中英双语）；超 158 字符截断。
+   - base.html <head> 新增 <meta name="description">。
+2. 标题层级修正（修复 h1→h3 / h1→h4 跳级）：
+   - list.html 文章卡片标题 h3 → h2。
+   - categories.html「查找肿瘤类型」「最常见肿瘤」h4 → h2，
+     style.css 中 .ab31-find h4 选择器同步改为 .ab31-find h2。
+3. site-check 全量复检（246 页 + 102 图）：发现问题 0（critical/serious/
+   moderate/minor 全部为 0）。
+4. 本版含 site-check 网页体检技能（~/.workbuddy/skills/site-check/）与
+   webapp-testing 技能（工具链，不随站点打包）。
+
+——以下为历史版本记录——
+
+Perspective 网站 — V12.1.5.58 版本（落实 Codex 审查 5 项 + 简笔画全面实拍化）
+================================
+打包时间：2026-12-01
+
+【V12.1.5.58 相对 V11.30.11.08 的变化】
+一、落实 Codex 检查报告（codex-review/2026-12-01-review.md）5 项意见：
+1. (#1 moderate) 放疗科普文章详情页新增免责声明：post.html 正文后加入
+   「本文仅供患者教育与科普参考，不能替代医生的面诊与个体化治疗建议…」
+   中英双语提示条（.rt31-note 样式，仅放疗分类文章显示，由路由 rt_disclaimer 控制）。
+2. (#2 moderate) 「放疗前的准备清单」：盆腔准备改为"由放疗科按照射部位与定位
+   计划个体化制定，按治疗团队指示执行"；宫颈/阴道护理改为"须由主管医生个别指导"，
+   删除固定的"饮水500~1000毫升""每天阴道冲洗"表述。
+3. (#3 moderate) 「放疗期间的营养与饮食」：删除"适当补充维生素C 有助于减轻
+   放射线影响"的疗效暗示，改为均衡膳食为主、补充剂先咨询主诊团队。
+4. (#4 moderate) 「放疗副作用应对」：血常规复查改为"频率由主诊团队按方案安排"，
+   删除"每周复查""通常不需要中断治疗"的普遍化承诺，改为"切勿自行停疗，
+   由医生评估调整"。中英文摘要与正文同步修正。
+5. (#5 minor) cervical-cancer.png 由 531KB 量化压缩至 213KB（256 色无损感）。
+
+二、简笔画全面替换为科技感/学术氛围实拍图（用户要求）：
+1. 癌种图：新增 static/img/cancer-types/*.jpg 实拍图 58 张（Pexels/Unsplash
+   免费授权，主题：血细胞显微/骨髓涂片/CT·MRI·超声影像屏/内镜设备/皮肤镜/
+   眼科检查/解剖模型/实验室等），叠加原有 20 张 ACS 官方解剖图（png），
+   78 个癌种全部无线稿。
+2. 系统图：cancer-systems 新增 6 张实拍图（blood-lymph-system / bone-soft-tissue /
+   other-cancers / younger-people / childhood / adolescents），其余 10 个系统
+   仍用 ACS 官方解剖图（png）。
+3. 放疗科普 6 篇文章配图改用本地设备实拍（linac/zap-x/pet-ct/tomo/proton/
+   gamma-knife.webp，每篇不同，突出科技感）；RT_IMG 指向 linac.webp。
+4. app.py：_type_img 优先级 webp→jpg→png→svg；_sys_img 优先级 jpg→webp→png→svg；
+   新增迁移 migrate_posts_img_v5（幂等标记 posts_img_v5）。
+   数据库验证：84 篇文章 = 84 张唯一图，重复 0，SVG 0。
+5. 图片来源：Pexels / Unsplash 免费授权（无需署名），Wikimedia 在本机网络不可达，
+   已改用以上图源；视觉质检以缩略拼版人工核对，主题错位的 7 张已定点重下替换。
+
+三、协作机制（上版新增，本版沿用）：
+- AGENTS.md（Codex 自动读取的项目说明与检查约定）+ codex-review/ 交接目录。
+- 本版即按 Codex 首份检查报告落实的版本。
+
+——以下为历史版本记录——
+
+Perspective 网站 — V11.30.10.49 版本（= V3.3 + site-check 体检通过）
+================================
+打包时间：2026-11-30 10:49
+
+【本版说明】
+内容与 V3.3 完全一致（78 癌种专属配图 + 放疗科普专题 + ACS 分类版式）。
+本版本号为时间戳命名，对应 site-check 网页体检结果：
+- 全站体检 246 页 + 102 图：0 critical / 0 serious
+- 遗留 minor：246 页缺 meta description；blog/categories 标题层级跳级
+  （未修改任何站点代码，作为下一版本改进项）
+
+——以下为历史版本记录——
+
+Perspective 网站 — V3.3 版本（癌种配图全面去重：每个癌种一张专属插图）
+================================
+打包时间：2026-11-30
+
+【V3.3 相对 V3.2 的变化】
+1. 解决"多篇文章共用一张图"的问题。此前 78 篇癌症文章仅使用 13 张身体系统图，
+   同系统文章图片完全相同。现在：
+   - 20 个癌种抓取到 cancer.org 类型页面的唯一官方插图（png，Adobe Dynamic Media
+     原图转 PNG，width=1024），如乳腺组织、喉部、垂体、视网膜母细胞瘤等；
+   - 58 个癌种（血液/骨软组织/脑神经/消化部分/生殖部分/皮肤等，官方页面无独立
+     解剖图或均为通用照片）生成定制线稿 SVG：人体轮廓 + 对应器官/病灶高亮，
+     含 tumor/cells/nodes/bone/skin/marrow 六种图元，位置与配色按癌种区分，
+     与站内 cancer-systems 插图同一风格。
+   - 数据库验证：78 篇癌症文章 = 78 张不同图片，重复数 0。
+2. 文件位置：static/img/cancer-types/<slug>.png|.svg（共 78 个文件）。
+   迁移 posts_img_v3 / posts_img_v4（幂等），仅覆盖旧系统图/旧癌种图，
+   不覆盖后台自定义配图；系统区块插图（/categories）保持不变。
+3. 癌种详情页（/cancer/<slug>）左栏新增专属插图展示（.ct-img，4:3 圆角卡片）。
+4. 抓取要点备忘：cancer.org 反爬对 urllib 返回 19KB 挑战页，必须 curl --compressed；
+   新版"Guide"页面（如 lung-cancer/bladder-cancer）服务端 HTML 无插图；
+   旧版页面含 /adobe/dynamicmedia/deliver/dm-aid--*/xxx.gif 插图。
+5. V3.2 为上一版本；本次改动版本另存为 perspective-site-V3.3 目录。
+
+——以下为历史版本记录——
+
+Perspective 网站 — V3.2 版本（新增放疗科普专题 + webapp-testing Skill）
+================================
+打包时间：2026-11-30
+
+【V3.2 相对 V3.1 的变化】
+1. 新增「放疗科普」专题（/radiotherapy），导航（顶部/抽屉菜单/页脚）同步加入入口：
+   - Hero 区：写给患者与家属的说明，标注资料来源（腾讯医典、科普中国专家访谈、
+     北京协和医院、《中国肿瘤患者管理核心科普知识(2026)》）与患者教育免责说明。
+   - 专题文章 6 篇（数据 rt_content_data.py，迁移标记 rt_v1，幂等）：
+     ① 放射治疗是什么——原理、类型与适应情形
+     ② 放疗全流程：从定位到治疗结束
+     ③ 放疗前的准备清单：这些事提前做
+     ④ 放疗副作用应对：皮肤护理与症状管理
+     ⑤ 放疗期间的营养与饮食：怎么吃才对
+     ⑥ 放疗常见误区与生活问答
+     中英双语（英文为简要版），日期取 2026-11-28 起倒序，排在博客列表前列。
+   - 常见问答 8 条（手风琴样式，含"体内有无辐射""副作用是否终身""饮食误区"等）。
+   - 页面底部蓝色免责提示条。
+2. 新增插图 static/img/radiotherapy.svg（直线加速器 + 治疗床 + 射束线稿，与
+   cancer-systems 系列同一风格）。
+3. 数据结构：categories 新增 'radiotherapy' 分类（sort=900）承载文章归属；
+   分类页 /categories 的系统列表与首页分类区均排除该分类，/category/radiotherapy
+   重定向到 /radiotherapy。
+4. 正文渲染增强：post.html 段落新增 rtbold 过滤器，安全渲染 **加粗**。
+5. 工具链：安装 webapp-testing Skill（来自 GitHub anthropics/skills，Playwright
+   本地网站测试）；frontend-design（Anthropic 官方）已在本地技能库。
+6. V3.1 为上一版本（分类页复刻 cancer.org/cancer.html）；本次改动版本另存为
+   perspective-site-V3.2 目录。
+
+——以下为历史版本记录——
+
+Perspective 网站 — V3.1 版本（肿瘤分类页复刻 cancer.org/cancer.html 版式）
+================================
+打包时间：2026-11-30
+
+【V3.1 相对 V3.0 的变化】
+1. /categories 分类页按 cancer.org/cancer.html（All About Cancer）版式全面重建：
+   - 新增面包屑导航（首页 / 肿瘤全解析）。
+   - Hero 区：大标题「肿瘤全解析」+ 引言段落（译自 ACS 原文，含"约三分之一的人
+     一生中会确诊癌症"表述，保留 ACS 来源说明）。
+   - 新增「查找肿瘤类型」区块（双栏卡片）：左侧为即时搜索框——输入中文或英文
+     癌种名可实时筛选全部 78 个癌种卡片与年轻人群卡片，无结果时有红色提示条；
+     下方「浏览全部肿瘤类型」蓝色按钮锚点跳转。右侧「最常见肿瘤」快捷链接
+     （乳腺癌 / 结直肠癌 / 肺癌 / 前列腺癌 / 皮肤癌，对齐 ACS「Most common
+     cancers」）+ 全部类型数量入口。
+   - 13 个身体系统改为 ACS 式分区块：区块头（系统官方解剖插图 + 可点击标题 +
+     概述 + 癌种数徽标）+ 三列卡片网格（每张卡片 = 癌种名 + 三行简介摘要，
+     悬停变色下划线）+ 底部「探索XX」按钮跳转系统详情页。
+   - 年轻人群区块保留两张大图卡片，同样参与即时搜索。
+2. 配色对齐 ACS 品牌色：深蓝标题 #21326B、链接/按钮蓝 #1D5EC1、强调红
+   #D31F2F、分隔线 #E3E8F0；新增 .ab31-* 样式组（含 1000px / 620px 响应式断点，
+   移动端单列堆叠）。
+3. 路由 categories_page 增强：癌种卡片带简介与英文名（供搜索匹配），
+   新增 common 最常见癌种查询；其余路由未改动。
+4. 数据未变动：仍为 13 系统 + 年轻人群 + 78 癌种，正文与文章沿用 V2.93。
+5. V3.0 为改动前完整备份（perspective-site-V3.0 目录）；本次改动版本另存为
+   perspective-site-V3.1 目录。
+
+——以下为历史版本记录——
+
+Perspective 网站 — V2.93 版本（分类插图取自 ACS 官方解剖图）
+================================
+打包时间：2026-11-28
+
+【相对 V2.8 的变化】
+1. 质子重离子设备图：改用网络公开的 Mevion S250-FIT 质子治疗系统
+   设备渲染图（来源：Mevion 官方规格手册），裁剪保留设备主体与治疗床，
+   不含任何医院名称或宣传文字。
+2. PET-CT / PET-MRI 设备图：改用西门子医疗（Siemens Healthineers）官网
+   产品图（Biograph Vision / Biograph One），白底干净，仅含厂商品牌标识。
+3. 全站无任何具体医院名称：前台文案、后台内容、图片均已确认不含医院字样。
+
+4. 肿瘤分类（/categories）改版：参考美国癌症协会 cancer.org/cancer/types.html，
+   把原 6 个 Framer 示例分类替换为 14 个身体系统分类，并新增 79 种具体癌症类型：
+   - 两级结构：身体系统（头颈/肺胸/乳腺/消化/泌尿/生殖/内分泌/皮肤/骨与软组织/
+     眼/脑与神经/血液淋巴/其他/年轻人群）→ 该系统下的癌症类型清单 → 单种癌症详情页。
+   - 全部中英双语：系统名、癌症中文名、英文原名、中文简介均已翻译。
+   - 新增路由 /category/<系统>（系统详情）与 /cancer/<类型>（癌症详情）。
+   - 新增数据表 cancer_types；分类数据集中在 cancer_types_data.py。
+   - 后台「分类」可编辑系统名称/描述、可新增分类；文章分类下拉同步为新系统。
+   - 迁移幂等：重复启动不会重复建分类，也不会覆盖后台编辑。
+
+5. 肿瘤分类格式调整（V2.9.1）：
+   - 一级分类（14 个身体系统）卡片新增统一风格的医学示意图配图，
+     位于 static/img/cancer-systems/*.svg（人体轮廓 + 对应系统部位高亮）。
+   - 修复二级列表样式：原 .ab-list/.ab-item 样式限定在 .about-page 下，
+     导致系统详情页与癌症详情页列表无序号对齐/分隔线/简介缩进；
+     现已扩展到 .sys-page 与 .ct-page。
+   - 分类详情页改为与设备页一致的「左侧固定 + 右侧滚动」双栏布局。
+
+6. 三级页面正文（V2.9.2）：
+   - 79 种癌症全部补充详细介绍，正文译自 cancer.org 各癌症类型页面
+     （15 条由美国国家癌症研究所 cancer.gov 公开资料补充），数据在 cancer_content_data.py。
+   - cancer_types 表新增 body_zh / body_en 字段，启动迁移自动填充；
+     癌症详情页新增「详细介绍」多段正文，按来源区分标注。
+
+7. 文章全面更新（V2.9.2）：
+   - 原 12 篇 Framer 示例文章替换为 79 篇癌症科普文章（/blog/<癌种>）：
+     标题「XX——概述与关键事实」，摘要与正文取自翻译内容，中英双语。
+   - 每篇文章自动归入对应的身体系统分类；文章配图使用该系统的示意图。
+   - 肺癌、乳腺癌、肝癌、胃癌设为首页精选；文章日期自 2026-06-30 起按序分散。
+   - 癌症详情页「相关文章」改为：本癌种文章优先 + 同系统其他癌种文章补足。
+   - 原示例文章与设备小项目的关联已被清除，可在后台重新勾选关联。
+   - 迁移幂等（settings 标记 posts_cancer_v1），后台此后编辑的文章不会被覆盖；
+     文章作者默认留空（卡片与详情页自动隐藏作者栏），后台可自行填写。
+
+【设备图来源】
+- 质子重离子：Mevion S250-FIT Proton Therapy System 官方手册
+- PET-CT：siemens-healthineers.com / pet-ct / biograph-vision
+- PET-MRI：siemens-healthineers.com / pet-mr（Biograph One）
+- 图片位置：static/img/equipment/*.webp
+
+【运行】
+python app.py → http://localhost:8091/   后台 /admin  密码 perspective2026
+
+【V2.92 相对 V2.91 的变化】
+1. 肿瘤分类页按 cancer.org/cancer/types.html 原站逻辑重建：
+   - Hero 区：大标题「查找肿瘤类型」+ ACS 原文说明（含罕见肿瘤提示），译为中文。
+   - 区块一「按身体系统浏览」：13 个系统区块向下排列，每块含配图、名称、
+     概述、癌种数徽标，以及该系统全部癌症类型链接（三列网格，点击进三级页）。
+   - 区块二「年轻人群癌症」：两张大卡片（儿童癌症 / 青少年与年轻成人癌症），
+     配统一风格插图，介绍文字为 ACS 官方原文翻译。
+2. 分类数据全量重建：删除原分类数据，重建 13 系统 + 年轻人群区块；
+   癌种从 79 → 78（按 ACS 当前页面删除「年轻成人癌症」独立条目）；
+   文章同步重建映射，清理已删癌种文章。
+3. 示例图片：新增年轻人群两张插图（childhood.svg / adolescents.svg），
+   分类页左栏 Hero 图由 Framer 图标换为医学主题插图（categories-hero.svg，
+   人体轮廓 + 放疗线束 + 细胞 + 医疗十字，与系统配图同一风格）。
+4. 文案清理：页脚、英文简介、关于页全部 ab_* 词条中的 Framer/Jorn 残留
+   替换为放疗科普定位文案（共 40 余条，中英双语）。
+
+【V2.93 相对 V2.92 的变化】
+1. 10 个身体系统的插图替换为 cancer.org 对应癌种页面的官方解剖插图：
+   头颈(larynx)、肺胸(thymus/胸腔)、乳腺(breast tissue)、消化(digestive
+   system)、泌尿(kidney)、生殖(prostate)、内分泌(pituitary)、皮肤(skin
+   layers)、眼(eye)、脑神经(brain & spinal cord)，来源均为
+   cancer.org 各癌种页面 Adobe Dynamic Media 资源（width=1024）。
+2. 3 个系统（骨软组织、血液淋巴、其他）ACS 页面无解剖图，保留原有线稿；
+   年轻人群两张卡片保留线稿风格。
+3. 新增 _sys_img()：有官方图(png)用官方图，否则回退线稿(svg)；
+   数据库 53 篇文章的卡片图同步更新。

@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>{{ '编辑分类' if cat else '新分类' }}</h1>
+<form method="post" class="form">
+  <div class="grid3">
+    <div><label>Slug</label><input name="slug" value="{{ cat.slug if cat else '' }}"></div>
+    <div><label>排序</label><input name="sort" type="number" value="{{ cat.sort if cat else 0 }}"></div>
+    <div><label>状态</label><label class="chk"><input type="checkbox" name="active" {% if (not cat) or cat.active %}checked{% endif %}> 启用</label></div>
+  </div>
+  <div class="langtabs">
+    {% for L in langs %}
+    <div class="langcol">
+      <h3>{{ L }}</h3>
+      <label>名称</label><input name="name_{{ L }}" value="{{ i18ns[L].name if L in i18ns else '' }}">
+      <label>描述</label><textarea name="descr_{{ L }}" rows="2">{{ i18ns[L].descr if L in i18ns else '' }}</textarea>
+    </div>
+    {% endfor %}
+  </div>
+  <button class="btn" type="submit">保存</button>
+  <a class="btn ghost" href="/admin/categories">返回</a>
+</form>
+{% endblock %}

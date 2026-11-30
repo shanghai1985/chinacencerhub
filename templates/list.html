@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="wrap">
+  <section class="sec">
+    <div class="sec-head">
+      <h1 class="sec-h"><i class="dot"></i>{{ title }}</h1>
+      <a class="viewall" href="/">{{ t('back') }} ←</a>
+    </div>
+    {% if sub %}<p class="list-sub">{{ sub }}</p>{% endif %}
+    <div class="cards">
+      {% for c in cards %}
+      <div class="card reveal">
+        <div class="date"><span class="mon">{{ date_parts(c.post.date)[0] }}</span><span class="day">{{ date_parts(c.post.date)[1] }}</span></div>
+        <div class="c-body">
+          <h2 class="c-title"><a class="stretched" href="/blog/{{ c.post.slug }}">{{ c.title }}</a></h2>
+          <p class="c-exc">{{ c.excerpt }}</p>
+          <div class="c-meta">{% if c.post.author %}<span class="by">{{ t('by') }} {{ c.post.author }}</span><span class="sep">/</span>{% endif %}<a class="cat" href="/category/{{ c.cat_slug }}">{{ c.cat_name }}</a><span class="sep">/</span><span>{{ c.post.read_min }} {{ t('read') }}</span></div>
+        </div>
+        <div class="c-img small"><img src="{{ c.post.image|mediaurl }}" alt="" loading="lazy"></div>
+      </div>
+      {% else %}
+      <p class="empty">{{ t('no_posts') }}</p>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

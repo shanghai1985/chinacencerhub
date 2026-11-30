@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>概览</h1>
+<div class="stats">
+  <div class="stat"><b>{{ stats.posts }}</b><span>文章</span></div>
+  <div class="stat"><b>{{ stats.cats }}</b><span>分类</span></div>
+  <div class="stat"><b>{{ stats.subs }}</b><span>订阅者</span></div>
+  <div class="stat"><b>{{ stats.langs }}</b><span>启用语言</span></div>
+</div>
+<div class="quick">
+  <a class="btn" href="/admin/posts/new">+ 写新文章</a>
+  <a class="btn ghost" href="/admin/categories/new">+ 新分类</a>
+  <a class="btn ghost" href="/admin/settings">改站点文案</a>
+  <a class="btn ghost" href="/admin/languages">加语言</a>
+  <a class="btn ghost" href="/admin/export">⬇ 导出 GitHub 数据包</a>
+</div>
+{% endblock %}
