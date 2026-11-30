@@ -1,0 +1,182 @@
+[
+ {
+  "cat_id": 22,
+  "lang": "en",
+  "name": "Head and Neck",
+  "descr": "Cancers that start in the head and neck region, including the larynx, nasal cavity and sinuses, nasopharynx, mouth and throat, and salivary glands."
+ },
+ {
+  "cat_id": 22,
+  "lang": "zh",
+  "name": "头颈部癌症",
+  "descr": "发生于头部与颈部的恶性肿瘤，包括喉、鼻腔鼻窦、鼻咽、口腔口咽及唾液腺等部位。"
+ },
+ {
+  "cat_id": 23,
+  "lang": "en",
+  "name": "Lung and Chest",
+  "descr": "Cancers of the lungs and organs within the chest; lung cancer is the leading cause of cancer death worldwide."
+ },
+ {
+  "cat_id": 23,
+  "lang": "zh",
+  "name": "肺与胸部癌症",
+  "descr": "发生于肺脏及胸腔器官的恶性肿瘤，其中肺癌是全球发病与死亡居首位的癌症。"
+ },
+ {
+  "cat_id": 24,
+  "lang": "en",
+  "name": "Breast",
+  "descr": "Cancers that start in breast tissue; the most common cancer in women, though men can also be diagnosed."
+ },
+ {
+  "cat_id": 24,
+  "lang": "zh",
+  "name": "乳腺癌症",
+  "descr": "发生于乳腺组织的癌症，是女性最常见的恶性肿瘤，男性亦可发病。"
+ },
+ {
+  "cat_id": 25,
+  "lang": "en",
+  "name": "Digestive System",
+  "descr": "Cancers of the digestive tract and its accessory organs (liver, gallbladder, pancreas); a major cause of cancer incidence and death."
+ },
+ {
+  "cat_id": 25,
+  "lang": "zh",
+  "name": "消化系统癌症",
+  "descr": "发生于消化道及其附属器官（肝、胆、胰等）的癌症，是癌症发病与死亡的重要类别。"
+ },
+ {
+  "cat_id": 26,
+  "lang": "en",
+  "name": "Urinary System",
+  "descr": "Cancers of the kidney, bladder, and urinary tract lining; a common symptom is blood in the urine."
+ },
+ {
+  "cat_id": 26,
+  "lang": "zh",
+  "name": "泌尿系统癌症",
+  "descr": "发生于肾脏、膀胱及尿路上皮的恶性肿瘤，常见症状为血尿。"
+ },
+ {
+  "cat_id": 27,
+  "lang": "en",
+  "name": "Reproductive System",
+  "descr": "Cancers of the male and female reproductive organs, including the cervix, endometrium, ovary, prostate, and testis."
+ },
+ {
+  "cat_id": 27,
+  "lang": "zh",
+  "name": "生殖系统癌症",
+  "descr": "发生于男女生殖器官的癌症，包括宫颈、子宫内膜、卵巢、前列腺、睾丸等部位。"
+ },
+ {
+  "cat_id": 28,
+  "lang": "en",
+  "name": "Endocrine System",
+  "descr": "Tumors of the endocrine glands, including the thyroid, adrenal glands, pituitary, and neuroendocrine cells throughout the body."
+ },
+ {
+  "cat_id": 28,
+  "lang": "zh",
+  "name": "内分泌系统癌症",
+  "descr": "发生于内分泌腺体的肿瘤，包括甲状腺、肾上腺、垂体及全身各处的神经内分泌细胞。"
+ },
+ {
+  "cat_id": 29,
+  "lang": "en",
+  "name": "Skin",
+  "descr": "Malignant tumors of the skin, mainly basal cell carcinoma, squamous cell carcinoma, and melanoma, often linked to UV exposure."
+ },
+ {
+  "cat_id": 29,
+  "lang": "zh",
+  "name": "皮肤癌症",
+  "descr": "发生于皮肤的恶性肿瘤，主要包括基底细胞癌、鳞状细胞癌与黑色素瘤，多与紫外线照射相关。"
+ },
+ {
+  "cat_id": 30,
+  "lang": "en",
+  "name": "Bone and Soft Tissue",
+  "descr": "Malignant tumors of mesenchymal tissues such as bone, muscle, fat, and blood vessels, collectively called sarcomas."
+ },
+ {
+  "cat_id": 30,
+  "lang": "zh",
+  "name": "骨与软组织癌症",
+  "descr": "发生于骨骼、肌肉、脂肪、血管等间叶组织的恶性肿瘤，统称为肉瘤。"
+ },
+ {
+  "cat_id": 31,
+  "lang": "en",
+  "name": "Eye",
+  "descr": "Malignant tumors of the eye and surrounding tissues, including intraocular melanoma and retinoblastoma."
+ },
+ {
+  "cat_id": 31,
+  "lang": "zh",
+  "name": "眼部癌症",
+  "descr": "发生于眼球及其周围组织的恶性肿瘤，包括眼内黑色素瘤与视网膜母细胞瘤。"
+ },
+ {
+  "cat_id": 32,
+  "lang": "en",
+  "name": "Brain and Nervous System",
+  "descr": "Tumors of the brain, spinal cord, and nervous system; glioblastoma and meningioma are common in adults, with distinct types in children."
+ },
+ {
+  "cat_id": 32,
+  "lang": "zh",
+  "name": "脑与神经系统癌症",
+  "descr": "发生于脑、脊髓及神经系统的肿瘤，成人以胶质母细胞瘤、脑膜瘤多见，儿童则有其特殊类型。"
+ },
+ {
+  "cat_id": 33,
+  "lang": "en",
+  "name": "Blood and Lymph System",
+  "descr": "Malignancies of the blood-forming system, lymph nodes, and lymphoid tissue, including leukemias, lymphomas, and multiple myeloma."
+ },
+ {
+  "cat_id": 33,
+  "lang": "zh",
+  "name": "血液与淋巴系统癌症",
+  "descr": "发生于造血系统、淋巴结与淋巴组织的恶性肿瘤，包括白血病、淋巴瘤与多发性骨髓瘤。"
+ },
+ {
+  "cat_id": 34,
+  "lang": "en",
+  "name": "Other Cancers",
+  "descr": "Cancers outside the body-system categories, including cancer of unknown primary, rare cancers, subtypes, and precancers."
+ },
+ {
+  "cat_id": 34,
+  "lang": "zh",
+  "name": "其他癌症",
+  "descr": "不属于上述身体系统分类的癌症，包括原发灶不明癌及各类罕见癌症、癌症亚型与癌前病变。"
+ },
+ {
+  "cat_id": 35,
+  "lang": "en",
+  "name": "Cancer in Younger People",
+  "descr": "Cancers in children and adolescents differ from adult cancers in type, cause, and treatment approach."
+ },
+ {
+  "cat_id": 35,
+  "lang": "zh",
+  "name": "年轻人群癌症",
+  "descr": "儿童与青少年所患的癌症，在类型、病因与治疗策略上均与成人常见癌症不同。"
+ },
+ {
+  "cat_id": 36,
+  "lang": "zh",
+  "name": "放疗科普",
+  "descr": "放射治疗的患者教育专题：治疗流程、副作用管理、营养与常见问答。"
+ },
+ {
+  "cat_id": 36,
+  "lang": "en",
+  "name": "Radiotherapy Guide",
+  "descr": "Patient-education topics on radiotherapy: the treatment journey, side-effect care, nutrition and FAQs."
+ }
+]

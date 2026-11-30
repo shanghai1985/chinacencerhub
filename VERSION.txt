@@ -20,6 +20,37 @@ Perspective 网站 — V11.30.11.08 版本（SEO 修复：meta description 全�
 
 ——以下为历史版本记录——
 
+Perspective 网站 — V12.1.6.36 版本（联系方式 + 视频上传 + GitHub 导出 + Cloudflare CDN）
+================================
+打包时间：2026-12-01 06:36
+
+【V12.1.6.36 相对 V12.1.5.58 的变化】
+1. 首页左栏下方新增「联系方式」区块（home.html + .contact 样式）：
+   邮箱（mailto）/ Facebook / TikTok / 微信号 + 微信二维码图，
+   全部由后台「站点文案」设置（contact_email / contact_fb / contact_tiktok /
+   contact_wechat / contact_wechat_qr，支持二维码图片上传）。
+2. 后台文章编辑新增视频上传端口：
+   - posts 表新增 video 字段（migrate_video_column 幂等迁移）；
+   - 上传文件（mp4/webm/mov，≤500MB，存 static/uploads/videos/）或填外部 URL；
+   - 文章页正文前渲染 <video controls> 播放器（.p-video）；
+   - Flask MAX_CONTENT_LENGTH=500MB。
+3. GitHub 友好数据保存：
+   - 后台概览新增「⬇ 导出 GitHub 数据包」按钮（/admin/export），一键生成
+     site-data/：posts.json、post_i18n.json、categories.json、category_i18n.json、
+     cancer_types.json、settings.json、media-manifest.json（媒体清单）；
+   - 站点目录初始化 git 仓库（.gitignore 忽略 perspective.db/server.log 等），
+     内容已提交首次 commit。
+4. Cloudflare 加速支持（解决国内访问 GitHub 不稳定）：
+   - 后台「站点文案」新增「媒体 CDN 基础 URL」（media_base_url）；
+   - 模板过滤器 mediaurl：配置后 /static/img 与 /static/uploads 的图片/视频
+     自动以 CDN 域名前缀输出（已应用到 home/list/post/categories/cancer_type/
+     radiotherapy 各模板）；
+   - 详见新增文档 DEPLOY-GITHUB-CLOUDFLARE.md（Pages/R2 部署与日常更新流程）。
+5. 验证：联系方式后台保存→前台渲染 OK；视频上传→前台播放器 OK（测试后已
+   清理）；导出 7 文件 OK；全路由 200。
+
+——以下为历史版本记录——
+
 Perspective 网站 — V12.1.5.58 版本（落实 Codex 审查 5 项 + 简笔画全面实拍化）
 ================================
 打包时间：2026-12-01

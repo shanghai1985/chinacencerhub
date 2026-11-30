@@ -1,0 +1,107 @@
+[
+ {
+  "id": 22,
+  "slug": "head-neck",
+  "image": null,
+  "sort": 0,
+  "active": 1
+ },
+ {
+  "id": 23,
+  "slug": "lung-chest",
+  "image": null,
+  "sort": 1,
+  "active": 1
+ },
+ {
+  "id": 24,
+  "slug": "breast",
+  "image": null,
+  "sort": 2,
+  "active": 1
+ },
+ {
+  "id": 25,
+  "slug": "digestive-system",
+  "image": null,
+  "sort": 3,
+  "active": 1
+ },
+ {
+  "id": 26,
+  "slug": "urinary-system",
+  "image": null,
+  "sort": 4,
+  "active": 1
+ },
+ {
+  "id": 27,
+  "slug": "reproductive-system",
+  "image": null,
+  "sort": 5,
+  "active": 1
+ },
+ {
+  "id": 28,
+  "slug": "endocrine-system",
+  "image": null,
+  "sort": 6,
+  "active": 1
+ },
+ {
+  "id": 29,
+  "slug": "skin",
+  "image": null,
+  "sort": 7,
+  "active": 1
+ },
+ {
+  "id": 30,
+  "slug": "bone-soft-tissue",
+  "image": null,
+  "sort": 8,
+  "active": 1
+ },
+ {
+  "id": 31,
+  "slug": "eye",
+  "image": null,
+  "sort": 9,
+  "active": 1
+ },
+ {
+  "id": 32,
+  "slug": "brain-nervous-system",
+  "image": null,
+  "sort": 10,
+  "active": 1
+ },
+ {
+  "id": 33,
+  "slug": "blood-lymph-system",
+  "image": null,
+  "sort": 11,
+  "active": 1
+ },
+ {
+  "id": 34,
+  "slug": "other-cancers",
+  "image": null,
+  "sort": 12,
+  "active": 1
+ },
+ {
+  "id": 35,
+  "slug": "younger-people",
+  "image": null,
+  "sort": 13,
+  "active": 1
+ },
+ {
+  "id": 36,
+  "slug": "radiotherapy",
+  "image": "/static/img/radiotherapy.svg",
+  "sort": 900,
+  "active": 1
+ }
+]

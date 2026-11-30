@@ -1,0 +1,78 @@
+{
+ "logo_text": {
+  "en": "Perspective",
+  "zh": ""
+ },
+ "logo_sub": {
+  "en": "Blog Template",
+  "zh": "博客"
+ },
+ "bio_heading": {
+  "en": "I am a\r\n\r\nMedical Physicist\r\n\r\nbased in Shanghai\r\n\r\nRadiotherapy treatment planning\r\n\r\n10,000+ planned cases",
+  "zh": "\r\n我是\r\n\r\n医学物理师\r\n\r\n于上海 \r\n\r\n"
+ },
+ "bio_text": {
+  "en": "I also write engaging articles about cancer types and radiotherapy, helping more people understand cancer.",
+  "zh": "我也写关于 肿瘤治疗相关 的有趣文章，让大家更多的了解癌症"
+ },
+ "avatar": {
+  "en": "/static/img/avatar.webp",
+  "zh": "/static/img/avatar.webp"
+ },
+ "nl_heading": {
+  "en": "Get exclusive insights before everyone else. Join the list.",
+  "zh": "抢先获得独家洞察。加入订阅列表。"
+ },
+ "nl_hint": {
+  "en": "Only the good stuff. One click if you ever want out.",
+  "zh": "只发干货，一键即可退订。"
+ },
+ "footer_text": {
+  "en": "Built for cancer patients and families — clear radiotherapy education, in plain language.",
+  "zh": "为肿瘤患者与家属建立的放疗科普网站，用通俗的语言讲清肿瘤分类与治疗。"
+ },
+ "about_heading": {
+  "en": "About Perspective",
+  "zh": "关于 Perspective"
+ },
+ "about_body": {
+  "en": "This site helps cancer patients and families browse 78 cancer types by body system and learn about radiotherapy equipment and treatments. Based on the American Cancer Society directory, translated into Chinese.",
+  "zh": "本站面向肿瘤患者与家属，提供肿瘤分类查询与放疗科普：按身体系统浏览 78 种常见与少见肿瘤，了解设备与治疗方式。内容参考美国癌症协会官方目录并译为中文。"
+ },
+ "admin_pass": {
+  "-": "scrypt:32768:8:1$SVOXRbLGl237TSER$f96d6809f7d163b2211a86b437106928ea6c0afbb7d069197bce16d1a125d1f36de279ef074c05b2842c42c091b72cca14ca26fedebe00e4d3bb874a4ce84dfa"
+ },
+ "posts_cancer_v1": {
+  "en": "done"
+ },
+ "cancer_v2_acs": {
+  "en": "done"
+ },
+ "rt_v1": {
+  "en": "done"
+ },
+ "posts_img_v3": {
+  "en": "done"
+ },
+ "posts_img_v4": {
+  "en": "done"
+ },
+ "posts_img_v5": {
+  "en": "done"
+ },
+ "contact_email": {
+  "zh": "drwang@example.com"
+ },
+ "contact_fb": {
+  "zh": "https://facebook.com/example"
+ },
+ "contact_tiktok": {
+  "zh": "https://tiktok.com/@example"
+ },
+ "contact_wechat": {
+  "zh": "DrWang-Radiotherapy"
+ },
+ "media_base_url": {
+  "zh": ""
+ }
+}
