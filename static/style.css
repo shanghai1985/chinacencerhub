@@ -551,3 +551,13 @@ a.ct-item:hover svg{color:var(--accent)}
 .ct-qr{display:block;margin-top:10px;width:120px;height:120px;object-fit:cover;border:1px solid var(--line);border-radius:10px;background:#fff}
 .p-video{margin:22px 0}
 .p-video video{width:100%;max-height:560px;background:#0b1220;border-radius:14px;display:block}
+
+/* ===== V12.1.6.48 左栏排版优化：更干净整洁 ===== */
+.home .col-left .bio-h{line-height:1.28 !important;letter-spacing:.01em}
+.home .col-left .bio-p{line-height:1.75;color:#4A5870}
+.home .col-left .nl{margin-top:28px}
+.home .col-left .contact{margin-top:30px;padding-top:22px}
+.contact h2{font-size:13px;font-weight:600;letter-spacing:.14em;color:#8A96AC;text-transform:uppercase;font-family:var(--sans, inherit);margin:0 0 14px !important}
+.ct-item{font-size:13.5px;margin:0 0 11px;gap:9px}
+.ct-item span{opacity:.92}
+.ct-qr{width:112px;height:112px;margin-top:8px;box-shadow:0 2px 10px rgba(10,30,60,.08)}
