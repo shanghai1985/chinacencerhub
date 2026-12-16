@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers 静态资产配置（纯静态站，无 Worker 脚本）
+  // 本站 static-site/ 为预生成产物，云端无需构建命令。
+  // 注意：name 必须与 Cloudflare 控制台里的项目名称一致。
+  "name": "chinacancerhub",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./static-site",
+    // 本站 1004 页均为「目录/index.html」结构，默认 auto-trailing-slash 即可正确路由
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
