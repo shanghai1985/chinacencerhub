@@ -3,11 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{{ s('logo_text') }} — {{ s('logo_sub') }}{% endblock %}</title>
-<meta name="description" content="{{ meta_desc }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+<title>{% block title %}{% if lang == 'zh' %}Perspective｜肿瘤放疗科普 · 医学物理师手记{% elif lang == 'ru' %}Perspective — Лучевая терапия и просвещение о раке{% elif lang == 'vi' %}Perspective — Giáo dục xạ trị và ung thư{% else %}Perspective · Radiotherapy & Cancer Education{% endif %}{% endblock %}</title>
+{% set page_title = self.title()|striptags|trim %}
+{% set page_desc = meta_desc|striptags|trim %}
+{% set og_avatar = s('avatar')|mediaurl %}
+{% set og_image = og_avatar if og_avatar.startswith('http') else site_url ~ og_avatar %}
+<meta name="description" content="{{ page_desc }}">
+<link rel="canonical" href="{{ site_url }}{{ request.path }}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/static/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ s('logo_text') }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_desc }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:url" content="{{ site_url }}{{ request.path }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_desc }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Person","name":"于上海 · Yu Shanghai","jobTitle":"Medical Physicist","url":site_url ~ "/","image":og_image}|tojson }}</script>
+<!-- V12.2.22.9：字体已自托管至 /static/fonts/，@font-face 定义在 style.css 顶部，不再请求 Google Fonts -->
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -23,9 +40,10 @@
       <nav class="hdr-nav">
         <a href="/">{{ t('home') }}</a><span>/</span>
         <a href="/blog">{{ t('blog') }}</a><span>/</span>
-        <a href="/radiotherapy">{% if lang == 'zh' %}放疗科普{% else %}Radiotherapy{% endif %}</a><span>/</span>
+        <a href="/radiotherapy">{% if lang == 'zh' %}放疗科普{% elif lang == 'ru' %}Лучевая терапия{% elif lang == 'vi' %}Xạ trị{% else %}Radiotherapy{% endif %}</a><span>/</span>
         <a href="/about">{{ t('about') }}</a><span>/</span>
-        <a href="/categories">{{ t('categories') }}</a>
+        <a href="/categories">{{ t('categories') }}</a><span>/</span>
+        <a href="/videos">{{ t('videos') }}</a>
       </nav>
       <form class="search-pill" action="/search" method="get">
         <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2"/></svg>
@@ -34,17 +52,18 @@
       <div class="lang-pill">
         {% for l in langs %}<a class="lang{% if l.code == lang %} on{% endif %}" href="/setlang/{{ l.code }}">{{ l.name }}</a>{% endfor %}
       </div>
-      <button id="menuBtn" class="menu-btn" aria-label="menu"><span></span><span></span></button>
+      <button id="menuBtn" class="menu-btn" aria-label="menu" aria-controls="menuOverlay" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 </header>
-<div id="menuOverlay">
+<div id="menuOverlay" inert>
   <nav class="menu-links">
     <a href="/">{{ t('home') }}</a>
     <a href="/blog">{{ t('blog') }}</a>
-    <a href="/radiotherapy">{% if lang == 'zh' %}放疗科普{% else %}Radiotherapy{% endif %}</a>
+    <a href="/radiotherapy">{% if lang == 'zh' %}放疗科普{% elif lang == 'ru' %}Лучевая терапия{% elif lang == 'vi' %}Xạ trị{% else %}Radiotherapy{% endif %}</a>
     <a href="/about">{{ t('about') }}</a>
     <a href="/categories">{{ t('categories') }}</a>
+    <a href="/videos">{{ t('videos') }}</a>
   </nav>
   <div class="menu-langs">
     {% for l in langs %}<a class="{% if l.code == lang %}on{% endif %}" href="/setlang/{{ l.code }}">{{ l.name }}</a>{% endfor %}
@@ -65,18 +84,20 @@
           <a href="/">{{ t('home') }}</a>
           <a href="/about">{{ t('about') }}</a>
           <a href="/blog">{{ t('blog') }}</a>
-          <a href="/radiotherapy">{% if lang == 'zh' %}放疗科普{% else %}Radiotherapy{% endif %}</a>
+          <a href="/radiotherapy">{% if lang == 'zh' %}放疗科普{% elif lang == 'ru' %}Лучевая терапия{% elif lang == 'vi' %}Xạ trị{% else %}Radiotherapy{% endif %}</a>
         </div>
         <div class="ft-col">
           <a href="/#featured">{{ t('featured') }}</a>
           <a href="/categories">{{ t('categories') }}</a>
+          <a href="/videos">{{ t('videos') }}</a>
           <a href="/#newsletter">{{ t('subscribe') }}</a>
         </div>
       </div>
     </div>
+    <div class="ft-disclaimer">{{ t('disclaimer') }}</div>
     <div class="ft-bot">
-      <span>© {{ now_year if now_year else '' }} — {{ t('rights') }}</span>
-      <span class="ft-legal"><a href="#">{{ t('privacy') }}</a><a href="#">{{ t('terms') }}</a></span>
+      <span>© {{ now_year if now_year else '' }} {{ s('logo_text') }} — {{ t('rights') }}</span>
+      <span class="ft-legal"><a href="/privacy">{{ t('privacy') }}</a><a href="/terms">{{ t('terms') }}</a><a href="/editorial-policy">{% if lang == 'zh' %}编辑准则{% elif lang == 'ru' %}Редакционная политика{% elif lang == 'vi' %}Chính sách biên tập{% else %}Editorial Policy{% endif %}</a></span>
     </div>
   </div>
 </footer>

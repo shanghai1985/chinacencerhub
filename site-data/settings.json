@@ -1,78 +1,191 @@
 {
  "logo_text": {
   "en": "Perspective",
-  "zh": ""
+  "zh": "Perspective",
+  "vi": "Phối cảnh",
+  "ru": "Перспектива"
  },
  "logo_sub": {
-  "en": "Blog Template",
-  "zh": "博客"
+  "en": "Radiotherapy · Patient Education",
+  "zh": "放疗 · 患者科普",
+  "ru": "Лучевая терапия · Образование пациентов",
+  "vi": "Xạ trị · Giáo dục bệnh nhân"
  },
  "bio_heading": {
-  "en": "I am a\r\n\r\nMedical Physicist\r\n\r\nbased in Shanghai\r\n\r\nRadiotherapy treatment planning\r\n\r\n10,000+ planned cases",
-  "zh": "\r\n我是\r\n\r\n医学物理师\r\n\r\n于上海 \r\n\r\n"
+  "en": "",
+  "zh": "",
+  "ru": "",
+  "vi": ""
  },
  "bio_text": {
-  "en": "I also write engaging articles about cancer types and radiotherapy, helping more people understand cancer.",
-  "zh": "我也写关于 肿瘤治疗相关 的有趣文章，让大家更多的了解癌症"
+  "en": "",
+  "zh": "",
+  "vi": "",
+  "ru": ""
  },
  "avatar": {
-  "en": "/static/img/avatar.webp",
-  "zh": "/static/img/avatar.webp"
+  "en": "/static/img/avatar-yu.jpg",
+  "zh": "/static/img/avatar-yu.jpg",
+  "vi": "/static/img/avatar-yu.jpg",
+  "ru": "/static/img/avatar-yu.jpg"
  },
  "nl_heading": {
   "en": "Get exclusive insights before everyone else. Join the list.",
-  "zh": "抢先获得独家洞察。加入订阅列表。"
+  "zh": "抢先获得独家洞察。加入订阅列表。",
+  "vi": "Hãy hiểu rõ hơn những người khác. Tham gia vào danh sách.",
+  "ru": "Получите эксклюзивную информацию раньше всех. Присоединяйтесь к списку."
  },
  "nl_hint": {
   "en": "Only the good stuff. One click if you ever want out.",
-  "zh": "只发干货，一键即可退订。"
+  "zh": "只发干货，一键即可退订。",
+  "vi": "Chỉ những thứ tốt thôi. Một cái click chuột nếu bạn muốn ra ngoài.",
+  "ru": "Только хорошее. Один клик, если вы когда-нибудь захотите выйти."
  },
  "footer_text": {
   "en": "Built for cancer patients and families — clear radiotherapy education, in plain language.",
-  "zh": "为肿瘤患者与家属建立的放疗科普网站，用通俗的语言讲清肿瘤分类与治疗。"
+  "zh": "为肿瘤患者与家属建立的放疗科普网站，用通俗的语言讲清肿瘤分类与治疗。",
+  "ru": "Сайт создан для пациентов и их семей — понятное просвещение по лучевой терапии.",
+  "vi": "Website dành cho bệnh nhân và gia đình — giáo dục xạ trị dễ hiểu."
  },
  "about_heading": {
   "en": "About Perspective",
-  "zh": "关于 Perspective"
+  "zh": "关于 Perspective",
+  "vi": "Về phối cảnh",
+  "ru": "О перспективе"
  },
  "about_body": {
   "en": "This site helps cancer patients and families browse 78 cancer types by body system and learn about radiotherapy equipment and treatments. Based on the American Cancer Society directory, translated into Chinese.",
-  "zh": "本站面向肿瘤患者与家属，提供肿瘤分类查询与放疗科普：按身体系统浏览 78 种常见与少见肿瘤，了解设备与治疗方式。内容参考美国癌症协会官方目录并译为中文。"
+  "zh": "本站面向肿瘤患者与家属，提供肿瘤分类查询与放疗科普：按身体系统浏览 78 种常见与少见肿瘤，了解设备与治疗方式。内容参考美国癌症协会官方目录并译为中文。",
+  "vi": "Trang web này giúp các bệnh nhân ung thư và gia đình duyệt 78 loại ung thư theo hệ thống cơ thể và nghiên cứu về các thiết bị và phương pháp điều trị. Dựa trên thư mục của Hội Ung thư Hoa Kỳ, được dịch sang tiếng Trung Quốc.",
+  "ru": "Этот сайт помогает больным раком и их семьям просматривать 78 типов рака по системе организма и узнавать о радиотерапевтическом оборудовании и методах лечения. На основе каталога Американского онкологического общества, переведенного на китайский язык."
  },
  "admin_pass": {
   "-": "scrypt:32768:8:1$SVOXRbLGl237TSER$f96d6809f7d163b2211a86b437106928ea6c0afbb7d069197bce16d1a125d1f36de279ef074c05b2842c42c091b72cca14ca26fedebe00e4d3bb874a4ce84dfa"
  },
  "posts_cancer_v1": {
-  "en": "done"
+  "en": "done",
+  "vi": "xong",
+  "ru": "сделанный"
  },
  "cancer_v2_acs": {
-  "en": "done"
+  "en": "done",
+  "vi": "xong",
+  "ru": "сделанный"
  },
  "rt_v1": {
-  "en": "done"
+  "en": "done",
+  "vi": "xong"
  },
  "posts_img_v3": {
-  "en": "done"
+  "en": "done",
+  "vi": "xong"
  },
  "posts_img_v4": {
-  "en": "done"
+  "en": "done",
+  "vi": "xong"
  },
  "posts_img_v5": {
-  "en": "done"
+  "en": "done",
+  "vi": "xong"
  },
  "contact_email": {
-  "zh": "drwang@example.com"
+  "zh": "yushanghai2001@gmail.com",
+  "en": "yushanghai2001@gmail.com",
+  "vi": "yushanghai2001@gmail.com",
+  "ru": "yushanghai2001@gmail.com"
  },
  "contact_fb": {
-  "zh": "https://facebook.com/example"
+  "zh": "https://facebook.com/example",
+  "en": "https://facebook.com/example",
+  "ru": "https://facebook.com/example",
+  "vi": "https://facebook.com/example"
  },
  "contact_tiktok": {
-  "zh": "https://tiktok.com/@example"
+  "zh": "https://tiktok.com/@example",
+  "en": "https://tiktok.com/@example",
+  "ru": "https://tiktok.com/@example",
+  "vi": "https://tiktok.com/@example"
  },
  "contact_wechat": {
-  "zh": "DrWang-Radiotherapy"
+  "zh": "zhongliuke120120120",
+  "en": "zhongliuke120120120",
+  "ru": "zhongliuke120120120",
+  "vi": "zhongliuke120120120"
  },
  "media_base_url": {
   "zh": ""
+ },
+ "contact_wechat_qr": {
+  "zh": "/static/img/wechat-qr-yu.png",
+  "en": "/static/img/wechat-qr-yu.png",
+  "vi": "/static/img/wechat-qr-yu.png",
+  "ru": "/static/img/wechat-qr-yu.png"
+ },
+ "author_name": {
+  "en": "于上海",
+  "zh": "于上海",
+  "ru": "于上海",
+  "vi": "于上海"
+ },
+ "author_title": {
+  "en": "Radiation Medical Physicist",
+  "zh": "放疗医学物理师",
+  "ru": "Медицинский физик-радиотерапевт",
+  "vi": "Nhà Vật lý Y tế Xạ trị"
+ },
+ "author_org": {
+  "en": "",
+  "zh": "",
+  "ru": "",
+  "vi": ""
+ },
+ "author_cred": {
+  "en": "Designed radiotherapy treatment plans for over 10,000 patients",
+  "zh": "已完成10000+位患者的放射治疗计划方案的设计",
+  "ru": "Разработал планы лучевой терапии для более чем 10 000 пациентов",
+  "vi": "Đã thiết kế kế hoạch xạ trị cho hơn 10.000 bệnh nhân"
+ },
+ "posts_img_v6": {
+  "en": "done",
+  "vi": "xong"
+ },
+ "home_video_title": {
+  "en": "A Short Video · Yu Shanghai",
+  "zh": "视频介绍 · 于上海",
+  "ru": "Видео — Юй Шанхай",
+  "vi": "Video giới thiệu · Yu Shanghai"
+ },
+ "home_video_desc": {
+  "en": "A minute with Yu Shanghai · subtitles follow the page language",
+  "zh": "于上海的自我介绍 · 播放时自动显示当前语言字幕",
+  "ru": "Знакомство с Юй Шанхаем — субтитры на языке страницы",
+  "vi": "Giới thiệu về Yu Shanghai · phụ đề theo ngôn ngữ trang"
+ },
+ "home_video": {
+  "en": "/static/uploads/videos/intro-yu-shanghai.mp4",
+  "zh": "/static/uploads/videos/intro-yu-shanghai.mp4",
+  "ru": "/static/uploads/videos/intro-yu-shanghai.mp4",
+  "vi": "/static/uploads/videos/intro-yu-shanghai.mp4"
+ },
+ "home_video_cdn": {
+  "en": "",
+  "zh": "",
+  "ru": "",
+  "vi": ""
+ },
+ "videos_seed_v1": {
+  "en": "done"
+ },
+ "site_url": {
+  "zh": "https://chinacancerhub.com",
+  "en": "https://chinacancerhub.com",
+  "ru": "https://chinacancerhub.com",
+  "vi": "https://chinacancerhub.com"
+ },
+ "contact_phone": {
+  "zh": "86-19060250784",
+  "en": "86-19060250784",
+  "ru": "86-19060250784",
+  "vi": "86-19060250784"
  }
 }

@@ -4,15 +4,15 @@
 <main class="wrap sys-page">
   <div class="col-left">
     <section class="bio reveal">
-      <a class="sys-back" href="/categories">← {% if lang == 'zh' %}全部分类{% else %}All Systems{% endif %}</a>
+      <a class="sys-back" href="/categories">← {% if lang == 'zh' %}全部分类{% elif lang == 'ru' %}Все системы{% elif lang == 'vi' %}Tất cả các hệ cơ quan{% else %}All Systems{% endif %}</a>
       <h1 class="bio-h sys-title">{{ title }}</h1>
       <p class="bio-p sys-desc">{{ sub }}</p>
-      <p class="sys-count">{{ types|length }} {% if lang == 'zh' %}种癌症类型{% else %}cancer types{% endif %}</p>
+      <p class="sys-count">{{ types|length }} {% if lang == 'zh' %}种癌症类型{% elif lang == 'ru' %}типов рака{% elif lang == 'vi' %}loại ung thư{% else %}cancer types{% endif %}</p>
     </section>
   </div>
   <div class="col-right">
     <section class="ab-sec reveal">
-      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if lang == 'zh' %}包含的癌症类型{% else %}Cancer Types in This System{% endif %}</h2></div>
+      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if lang == 'zh' %}包含的癌症类型{% elif lang == 'ru' %}Типы рака этой системы{% elif lang == 'vi' %}Các loại ung thư thuộc hệ này{% else %}Cancer Types in This System{% endif %}</h2></div>
       <ul class="ab-list sys-list">
         {% for t in types %}
         <li class="ab-item">
@@ -28,7 +28,7 @@
     </section>
     {% if cards %}
     <section class="ab-sec reveal">
-      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if lang == 'zh' %}相关文章{% else %}Related Articles{% endif %}</h2></div>
+      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if lang == 'zh' %}相关文章{% elif lang == 'ru' %}Статьи по теме{% elif lang == 'vi' %}Bài viết liên quan{% else %}Related Articles{% endif %}</h2></div>
       <div class="cards">
         {% for c in cards %}
         <div class="card reveal">

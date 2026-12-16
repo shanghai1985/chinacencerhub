@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>{{ '编辑视频' if video else '新视频' }}</h1>
+<form method="post" class="form" enctype="multipart/form-data">
+  <div class="grid3">
+    <div style="grid-column:1/-1"><label>视频地址（全语言共用）</label>
+      <input name="file" value="{{ video.file if video else '' }}" style="max-width:640px" placeholder="https://... 或 /static/uploads/videos/xxx.mp4">
+    </div>
+    <div><label>或上传视频</label><input type="file" name="video_file" accept="video/*"></div>
+    <div><label>时长（如 0:07）</label><input name="duration" value="{{ video.duration if video else '' }}"></div>
+    <div><label>排序（小的在前）</label><input name="sort" type="number" value="{{ video.sort if video else 0 }}"></div>
+  </div>
+  <label class="chk"><input type="checkbox" name="active" {% if (not video) or video.active %}checked{% endif %}> 启用</label>
+  <div class="langtabs">
+    {% for L in langs %}
+    <div class="langcol">
+      <h3>{{ L }}</h3>
+      <label>标题</label><input name="title_{{ L }}" value="{{ i18ns[L].title if L in i18ns else '' }}">
+      <label>说明</label><textarea name="descr_{{ L }}" rows="2">{{ i18ns[L].descr if L in i18ns else '' }}</textarea>
+    </div>
+    {% endfor %}
+  </div>
+  <p style="color:#667;font-size:12px">支持 mp4/webm/mov（单个 ≤500MB）。上传或填写地址后保存即可；留空地址且不上传将不保存。</p>
+  <button class="btn" type="submit">保存</button>
+  <a class="btn ghost" href="/admin/videos">返回</a>
+</form>
+{% endblock %}

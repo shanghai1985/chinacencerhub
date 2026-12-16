@@ -7,29 +7,29 @@
       <a class="sys-back" href="/category/{{ system_slug }}">← {{ system_name }}</a>
       <h1 class="bio-h ct-title">{{ name }}</h1>
       <p class="ct-en">{{ en_name }}</p>
-      <p class="ct-zh-alt">{% if L == 'zh' %}中文名：{{ zh_name }}{% else %}Chinese: {{ zh_name }}{% endif %}</p>
+      <p class="ct-zh-alt">{% if L == 'zh' %}中文名：{{ zh_name }}{% elif L == 'ru' %}Китайское название: {{ zh_name }}{% elif L == 'vi' %}Tên tiếng Trung: {{ zh_name }}{% else %}Chinese: {{ zh_name }}{% endif %}</p>
       <div class="ct-img"><img src="{{ type_img|mediaurl }}" alt="" loading="lazy"></div>
     </section>
   </div>
   <div class="col-right">
     <section class="ab-sec reveal">
-      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if L == 'zh' %}简介{% else %}Overview{% endif %}</h2></div>
+      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if L == 'zh' %}简介{% elif L == 'ru' %}Обзор{% elif L == 'vi' %}Tổng quan{% else %}Overview{% endif %}</h2></div>
       <p class="ct-blurb">{{ blurb }}</p>
     </section>
 
     {% if body_paras %}
     <section class="ab-sec reveal">
-      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if L == 'zh' %}详细介绍{% else %}About This Cancer{% endif %}</h2></div>
+      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if L == 'zh' %}详细介绍{% elif L == 'ru' %}Подробное описание{% elif L == 'vi' %}Giới thiệu chi tiết{% else %}About This Cancer{% endif %}</h2></div>
       <div class="ct-body">
         {% for para in body_paras %}<p>{{ para }}</p>{% endfor %}
       </div>
-      <p class="ct-source">{% if L == 'zh' %}{% if src_status == 'fallback' %}内容与分类参考美国癌症协会（American Cancer Society）官方目录及美国国家癌症研究所（NCI）公开资料，译为中文。{% else %}内容与分类参考美国癌症协会（American Cancer Society）官方癌症目录，译为中文。{% endif %}{% else %}{% if src_status == 'fallback' %}Content and classification adapted from the American Cancer Society's official directory and the U.S. National Cancer Institute (NCI).{% else %}Content and classification adapted from the American Cancer Society's official cancer type directory.{% endif %}{% endif %}</p>
+      <p class="ct-source">{% if L == 'zh' %}{% if src_status == 'fallback' %}内容与分类参考美国癌症协会（American Cancer Society）官方目录及美国国家癌症研究所（NCI）公开资料，译为中文。{% else %}内容与分类参考美国癌症协会（American Cancer Society）官方癌症目录，译为中文。{% endif %}{% elif L == 'ru' %}Материалы и классификация основаны на официальном каталоге Американского онкологического общества и открытых данных Национального института рака США.{% elif L == 'vi' %}Nội dung và phân loại dựa trên danh mục chính thức của Hiệp hội Ung thư Hoa Kỳ và dữ liệu công khai của Viện Ung thư Quốc gia Hoa Kỳ.{% else %}{% if src_status == 'fallback' %}Content and classification adapted from the American Cancer Society's official directory and the U.S. National Cancer Institute (NCI).{% else %}Content and classification adapted from the American Cancer Society's official cancer type directory.{% endif %}{% endif %}</p>
     </section>
     {% endif %}
 
     {% if cards %}
     <section class="ab-sec reveal">
-      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if L == 'zh' %}相关文章{% else %}Related Articles{% endif %}</h2></div>
+      <div class="ab-head"><i class="dot"></i><h2 class="sec-h">{% if L == 'zh' %}相关文章{% elif L == 'ru' %}Статьи по теме{% elif L == 'vi' %}Bài viết liên quan{% else %}Related Articles{% endif %}</h2></div>
       <div class="cards">
         {% for c in cards %}
         <div class="card reveal">
@@ -46,8 +46,8 @@
     {% endif %}
 
     <nav class="ct-nav">
-      {% if prev %}<a class="ct-nav-item" href="/cancer/{{ prev['slug'] }}"><span class="ct-nav-k">← {% if L == 'zh' %}上一篇{% else %}Previous{% endif %}</span><span class="ct-nav-t">{{ prev['name_zh'] if L == 'zh' else prev['name_en'] }}</span></a>{% else %}<span></span>{% endif %}
-      {% if next %}<a class="ct-nav-item ct-nav-next" href="/cancer/{{ next['slug'] }}"><span class="ct-nav-k">{% if L == 'zh' %}下一篇{% else %}Next{% endif %} →</span><span class="ct-nav-t">{{ next['name_zh'] if L == 'zh' else next['name_en'] }}</span></a>{% else %}<span></span>{% endif %}
+      {% if prev %}<a class="ct-nav-item" href="/cancer/{{ prev['slug'] }}"><span class="ct-nav-k">← {% if L == 'zh' %}上一篇{% elif L == 'ru' %}Предыдущая{% elif L == 'vi' %}Bài trước{% else %}Previous{% endif %}</span><span class="ct-nav-t">{{ prev['name'] }}</span></a>{% else %}<span></span>{% endif %}
+      {% if next %}<a class="ct-nav-item ct-nav-next" href="/cancer/{{ next['slug'] }}"><span class="ct-nav-k">{% if L == 'zh' %}下一篇{% elif L == 'ru' %}Следующая{% elif L == 'vi' %}Bài sau{% else %}Next{% endif %} →</span><span class="ct-nav-t">{{ next['name'] }}</span></a>{% else %}<span></span>{% endif %}
     </nav>
   </div>
 </main>

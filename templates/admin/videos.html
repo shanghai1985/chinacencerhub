@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<div class="row-between"><h1>视频管理</h1><a class="btn" href="/admin/videos/new">+ 新视频</a></div>
+<p style="color:#667;font-size:13px;margin:4px 0 16px">
+  首页「自我介绍」下方展示前 4 个视频；「更多视频」按钮指向 /videos 全部列表。
+  自我介绍大视频在「站点文案」页单独设置。视频文件随媒体清单导出到 GitHub / Cloudflare。
+</p>
+<table>
+  <tr><th>标题(默认语)</th><th>文件</th><th>时长</th><th>排序</th><th>状态</th><th></th></tr>
+  {% for v in videos %}
+  <tr>
+    <td>{{ v.title }}</td>
+    <td style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ v.file }}</td>
+    <td>{{ v.duration }}</td><td>{{ v.sort }}</td>
+    <td>{% if v.active %}启用{% else %}停用{% endif %}</td>
+    <td class="ops">
+      <a href="/admin/videos/{{ v.id }}/edit">编辑</a>
+      <form method="post" action="/admin/videos/{{ v.id }}/delete" style="display:inline" onsubmit="return confirm('确定删除该视频？')">
+        <button type="submit" style="border:0;background:none;color:#c0392b;font-size:13px;cursor:pointer;padding:0">删除</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">暂无视频，点击右上角「+ 新视频」添加。</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -178,5 +178,185 @@
   "lang": "en",
   "name": "Radiotherapy Guide",
   "descr": "Patient-education topics on radiotherapy: the treatment journey, side-effect care, nutrition and FAQs."
+ },
+ {
+  "cat_id": 22,
+  "lang": "vi",
+  "name": "Đầu và cổ",
+  "descr": "Ung thư bắt đầu ở vùng đầu và cổ, kể cả thanh quản, lỗ mũi và viêm mũi, mũi, miệng, cổ họng và tuyến nước bọt."
+ },
+ {
+  "cat_id": 23,
+  "lang": "vi",
+  "name": "Phổi và ngực",
+  "descr": "Ung thư phổi và cơ quan nội tạng trong ngực; ung thư phổi là nguyên nhân hàng đầu gây tử vong ung thư trên toàn thế giới."
+ },
+ {
+  "cat_id": 24,
+  "lang": "vi",
+  "name": "Ngực",
+  "descr": "Ung thư bắt đầu từ mô vú; ung thư thông thường nhất ở phụ nữ, mặc dù đàn ông cũng có thể được chẩn đoán."
+ },
+ {
+  "cat_id": 25,
+  "lang": "vi",
+  "name": "Hệ thống cập nhật",
+  "descr": "Ung thư đường tiêu hóa và các cơ quan phụ (sống, túi mật, tuyến tụy); nguyên nhân chính gây bệnh ung thư và tử vong."
+ },
+ {
+  "cat_id": 26,
+  "lang": "vi",
+  "name": "Hệ điều hành",
+  "descr": "Ung thư thận, bàng quang và tuyến đường tiểu; một triệu chứng thông thường là máu trong nước tiểu."
+ },
+ {
+  "cat_id": 27,
+  "lang": "vi",
+  "name": "Hệ thống sinh sản",
+  "descr": "Ung thư của cơ quan sinh sản nam và nữ, kể cả tử cung, tử cung, buồng trứng, tuyến tiền liệt và xét nghiệm."
+ },
+ {
+  "cat_id": 28,
+  "lang": "vi",
+  "name": "Hệ nội tiết",
+  "descr": "Các khối u trong tuyến nội tiết, kể cả tuyến giáp, tuyến thượng thận, tuyến yên và tế bào thần kinh khắp cơ thể."
+ },
+ {
+  "cat_id": 29,
+  "lang": "vi",
+  "name": "Da",
+  "descr": "Những khối u ác tính trên da, phần lớn là ung thư tế bào ba chiều, ung thư tế bào ung thư tuyến tính, và u tủy sống, thường liên quan đến sự phơi nhiễm tia UV."
+ },
+ {
+  "cat_id": 30,
+  "lang": "vi",
+  "name": "Name",
+  "descr": "Những khối u ác tính của các mô xương, cơ bắp, mỡ và mạch máu, được gọi chung là sarcomas."
+ },
+ {
+  "cat_id": 31,
+  "lang": "vi",
+  "name": "Mắt",
+  "descr": "Khối u ác tính ở mắt và các mô xung quanh, bao gồm u ác tính và u nguyên bào tĩnh mạch."
+ },
+ {
+  "cat_id": 32,
+  "lang": "vi",
+  "name": "Hệ thống não bộ và lo lắng",
+  "descr": "Khối u trong não, tủy sống và hệ thần kinh; u thần kinh đệm và u màng não rất phổ biến ở người lớn, với những loại khác nhau ở trẻ em."
+ },
+ {
+  "cat_id": 33,
+  "lang": "vi",
+  "name": "Hệ thống máu và Lymph",
+  "descr": "Các triệu chứng dị ứng của hệ thống máu, hạch bạch huyết, và mô bạch huyết, bao gồm bạch cầu, u bạch huyết và nhiều u tủy."
+ },
+ {
+  "cat_id": 34,
+  "lang": "vi",
+  "name": "Những loại ung thư khác",
+  "descr": "Ung thư bên ngoài các loại hệ thống cơ thể, bao gồm ung thư chưa biết về ung thư sơ bộ, ung thư hiếm, kiểu phụ, và tiền thận."
+ },
+ {
+  "cat_id": 35,
+  "lang": "vi",
+  "name": "Ung thư ở trẻ em",
+  "descr": "Ung thư ở trẻ em và thanh thiếu niên khác với những người lớn bị ung thư loại, nguyên nhân và phương pháp điều trị."
+ },
+ {
+  "cat_id": 36,
+  "lang": "vi",
+  "name": "Hướng dẫn điều trị xạ trị",
+  "descr": "Chủ đề giáo dục bệnh nhân về xạ trị: hành trình điều trị, chăm sóc tác dụng phụ, dinh dưỡng và FAQs."
+ },
+ {
+  "cat_id": 22,
+  "lang": "ru",
+  "name": "Голова и шея",
+  "descr": "Злокачественные опухоли, возникающие в области головы и шеи, включая гортань, носовую полость и придаточные пазухи носа, носоглотку, ротовую полость и ротоглотку, а также слюнные железы."
+ },
+ {
+  "cat_id": 23,
+  "lang": "ru",
+  "name": "Легкие и сундуки",
+  "descr": "Злокачественные опухоли, возникающие в легких и органах грудной клетки, среди которых рак легких является ведущей причиной заболеваемости и смертности от рака во всем мире."
+ },
+ {
+  "cat_id": 24,
+  "lang": "ru",
+  "name": "грудь",
+  "descr": "Рак молочной железы — это наиболее распространенная злокачественная опухоль у женщин, но он также может развиваться и у мужчин."
+ },
+ {
+  "cat_id": 25,
+  "lang": "ru",
+  "name": "Пищеварительная система",
+  "descr": "Рак, возникающий в пищеварительном тракте и его придаточных органах (печень, желчный пузырь, поджелудочная железа и т. д.), является важной категорией заболеваемости и смертности от рака."
+ },
+ {
+  "cat_id": 26,
+  "lang": "ru",
+  "name": "Мочевая система",
+  "descr": "Злокачественные опухоли, возникающие в почках, мочевом пузыре и уротелии, часто проявляются гематурией."
+ },
+ {
+  "cat_id": 27,
+  "lang": "ru",
+  "name": "Репродуктивная система",
+  "descr": "Рак репродуктивных органов у мужчин и женщин, включая шейку матки, эндометрий, яичники, простату, яички и т. д."
+ },
+ {
+  "cat_id": 28,
+  "lang": "ru",
+  "name": "Эндокринная система",
+  "descr": "Опухоли, возникающие в эндокринных железах, включая щитовидную железу, надпочечники, гипофиз и нейроэндокринные клетки по всему телу."
+ },
+ {
+  "cat_id": 29,
+  "lang": "ru",
+  "name": "кожа",
+  "descr": "Злокачественные опухоли кожи, в основном включающие базально-клеточную карциному, плоскоклеточную карциному и меланому, часто связаны с воздействием ультрафиолетового излучения."
+ },
+ {
+  "cat_id": 30,
+  "lang": "ru",
+  "name": "Кость и мягкая ткань",
+  "descr": "Злокачественные опухоли, возникающие в мезенхимальных тканях, таких как кости, мышцы, жир и кровеносные сосуды, обычно называются саркомами."
+ },
+ {
+  "cat_id": 31,
+  "lang": "ru",
+  "name": "Глаз",
+  "descr": "Злокачественные опухоли, возникающие в глазном яблоке и окружающих его тканях, включая внутриглазную меланому и ретинобластому."
+ },
+ {
+  "cat_id": 32,
+  "lang": "ru",
+  "name": "Мозг и нервная система",
+  "descr": "Опухоли головного мозга, спинного мозга и нервной системы. У взрослых чаще всего встречаются глиобластомы и менингиомы, а у детей — особые типы опухолей."
+ },
+ {
+  "cat_id": 33,
+  "lang": "ru",
+  "name": "Система крови и лимфы",
+  "descr": "Злокачественные опухоли кроветворной системы, лимфатических узлов и лимфатической ткани, включая лейкозы, лимфомы и множественную миелому."
+ },
+ {
+  "cat_id": 34,
+  "lang": "ru",
+  "name": "Другие виды рака",
+  "descr": "Раковые заболевания, не относящиеся к вышеупомянутым категориям систем организма, включая рак неизвестной первичной локализации, различные редкие виды рака, подтипы рака и предраковые состояния."
+ },
+ {
+  "cat_id": 35,
+  "lang": "ru",
+  "name": "Рак у молодых людей",
+  "descr": "Рак у детей и подростков отличается от распространенных видов рака у взрослых по типу, этиологии и тактике лечения."
+ },
+ {
+  "cat_id": 36,
+  "lang": "ru",
+  "name": "Руководство по радиотерапии",
+  "descr": "Темы обучения пациентов, проходящих лучевую терапию: процесс лечения, контроль побочных эффектов, питание и часто задаваемые вопросы."
  }
 ]

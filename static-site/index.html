@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perspective｜肿瘤放疗科普 · 医学物理师手记</title>
+
+
+
+
+<meta name="description" content="放疗物理师于长春的患者科普：放疗原理、治疗流程、副作用管理与常见误区。">
+<link rel="canonical" href="https://chinacancerhub.com/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/static/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Perspective">
+<meta property="og:title" content="Perspective｜肿瘤放疗科普 · 医学物理师手记">
+<meta property="og:description" content="放疗物理师于长春的患者科普：放疗原理、治疗流程、副作用管理与常见误区。">
+<meta property="og:image" content="https://chinacancerhub.com/static/img/avatar-yu.jpg">
+<meta property="og:url" content="https://chinacancerhub.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Perspective｜肿瘤放疗科普 · 医学物理师手记">
+<meta name="twitter:description" content="放疗物理师于长春的患者科普：放疗原理、治疗流程、副作用管理与常见误区。">
+<meta name="twitter:image" content="https://chinacancerhub.com/static/img/avatar-yu.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "image": "https://chinacancerhub.com/static/img/avatar-yu.jpg", "jobTitle": "Medical Physicist", "name": "\u4e8e\u4e0a\u6d77 \u00b7 Yu Shanghai", "url": "https://chinacancerhub.com/"}</script>
+<!-- V12.2.22.9：字体已自托管至 /static/fonts/，@font-face 定义在 style.css 顶部，不再请求 Google Fonts -->
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header id="hdr">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="logo" href="/" style="color:#041626">Perspect<span class="idot">ı<span class="bdot"></span></span>ve</a>
+      <span class="logo-sep">/</span>
+      <span class="logo-sub" style="color:#041626">放疗 · 患者科普</span>
+    </div>
+    <div class="hdr-right">
+      <nav class="hdr-nav">
+        <a href="/">首页</a><span>/</span>
+        <a href="/blog">博客</a><span>/</span>
+        <a href="/radiotherapy">放疗科普</a><span>/</span>
+        <a href="/about">设备相关</a><span>/</span>
+        <a href="/categories">肿瘤分类</a><span>/</span>
+        <a href="/videos">视频</a>
+      </nav>
+      <form class="search-pill" action="/search.html" method="get">
+        <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2"/></svg>
+        <input name="q" type="text" placeholder="搜索" aria-label="search">
+      </form>
+      <div class="lang-pill">
+        <a class="lang" href="/setlang/en">English</a><a class="lang on" href="/setlang/zh">中文</a><a class="lang" href="/setlang/ru">Русский</a><a class="lang" href="/setlang/vi">Tiếng Việt</a>
+      </div>
+      <button id="menuBtn" class="menu-btn" aria-label="menu" aria-controls="menuOverlay" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div id="menuOverlay" inert>
+  <nav class="menu-links">
+    <a href="/">首页</a>
+    <a href="/blog">博客</a>
+    <a href="/radiotherapy">放疗科普</a>
+    <a href="/about">设备相关</a>
+    <a href="/categories">肿瘤分类</a>
+    <a href="/videos">视频</a>
+  </nav>
+  <div class="menu-langs">
+    <a class="" href="/setlang/en">English</a><a class="on" href="/setlang/zh">中文</a><a class="" href="/setlang/ru">Русский</a><a class="" href="/setlang/vi">Tiếng Việt</a>
+  </div>
+</div>
+
+
+<main class="wrap home">
+  <div class="col-left">
+    <section class="bio reveal">
+      <img class="avatar" src="/static/img/avatar-yu.jpg" alt="Portrait of Yu Shanghai, medical physicist" decoding="async">
+      
+      
+      
+      <div class="author-byline">
+        <span class="ab-name">于上海</span>
+        <span class="ab-role">放疗医学物理师</span>
+        <span class="ab-cred">已完成10000+位患者的放射治疗计划方案的设计</span>
+      </div>
+      
+      
+      <div class="wx-cta reveal">
+        <div class="wx-cta-head">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8.7 4C4.9 4 1.8 6.6 1.8 9.9c0 1.9 1 3.5 2.7 4.6l-.7 2.2 2.5-1.3c.8.2 1.6.4 2.4.4h.4a5.5 5.5 0 0 1-.2-1.5c0-3.1 2.9-5.6 6.4-5.6h.4C15 6.2 12.2 4 8.7 4zM6.4 7.3a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.7 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.3 10c-3.2 0-5.8 2.2-5.8 4.9 0 2.7 2.6 4.9 5.8 4.9.7 0 1.3-.1 1.9-.3l2.1 1.1-.6-1.8a4.9 4.9 0 0 0 2.3-4c0-2.6-2.6-4.8-5.7-4.8zm-1.9 2.7a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.8 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/></svg>
+          <span>微信咨询</span>
+        </div>
+        <div class="wx-cta-body">
+          <div class="wx-cta-text">
+            <span class="wx-cta-label">微信号</span>
+            <strong class="wx-cta-id">zhongliuke120120120</strong>
+            <button type="button" class="wx-copy" data-wx="zhongliuke120120120">复制号码</button>
+          </div>
+          <img class="wx-cta-qr" src="/static/img/wechat-qr-yu.png" alt="WeChat QR code">
+        </div>
+      </div>
+      
+      
+      <div class="home-video reveal">
+        <video id="homeIntroVideo" controls playsinline preload="metadata" poster="/static/img/avatar-yu.jpg">
+          <source src="/static/uploads/videos/intro-yu-shanghai.mp4">
+          
+          <track kind="subtitles" srclang="en" label="English" src="/static/subtitles/intro-en.vtt">
+          
+          <track kind="subtitles" srclang="zh" label="中文" src="/static/subtitles/intro-zh.vtt" default>
+          
+          <track kind="subtitles" srclang="ru" label="Русский" src="/static/subtitles/intro-ru.vtt">
+          
+          <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="/static/subtitles/intro-vi.vtt">
+          
+        </video>
+        
+        <div class="hv-cap">
+          <strong class="hv-t">视频介绍 · 于上海</strong>
+          <span class="hv-d">于上海的自我介绍 · 播放时自动显示当前语言字幕</span>
+        </div>
+        
+      </div>
+      
+      
+      <section class="contact-panel reveal" id="contact-panel">
+        <div class="cp-head">
+          <span class="cp-head-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <div>
+            <span class="cp-kicker">联系方式</span>
+            <h2 class="cp-title">咨询与预约</h2>
+          </div>
+        </div>
+        <p class="cp-intro">放疗与治疗计划相关问题，欢迎通过以下任一方式联系我</p>
+        <div class="cp-rows">
+          
+          <div class="cp-row">
+            <span class="cp-ico cp-ico-wx"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8.7 4C4.9 4 1.8 6.6 1.8 9.9c0 1.9 1 3.5 2.7 4.6l-.7 2.2 2.5-1.3c.8.2 1.6.4 2.4.4h.4a5.5 5.5 0 0 1-.2-1.5c0-3.1 2.9-5.6 6.4-5.6h.4C15 6.2 12.2 4 8.7 4zM6.4 7.3a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.7 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.3 10c-3.2 0-5.8 2.2-5.8 4.9 0 2.7 2.6 4.9 5.8 4.9.7 0 1.3-.1 1.9-.3l2.1 1.1-.6-1.8a4.9 4.9 0 0 0 2.3-4c0-2.6-2.6-4.8-5.7-4.8zm-1.9 2.7a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.8 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/></svg></span>
+            <div class="cp-main"><span class="cp-label">微信号</span><strong class="cp-value">zhongliuke120120120</strong></div>
+            <button type="button" class="cp-copy" data-copy="zhongliuke120120120" aria-label="copy">复制</button>
+          </div>
+          
+          
+          <div class="cp-row">
+            <span class="cp-ico cp-ico-ph"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div class="cp-main"><span class="cp-label">电话</span><a class="cp-value cp-link" href="tel:+8619060250784">86-19060250784</a></div>
+            <button type="button" class="cp-copy" data-copy="86-19060250784" aria-label="copy">复制</button>
+          </div>
+          
+          
+          <div class="cp-row">
+            <span class="cp-ico cp-ico-em"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+            <div class="cp-main"><span class="cp-label">邮箱</span><a class="cp-value cp-link" href="mailto:yushanghai2001@gmail.com">yushanghai2001@gmail.com</a></div>
+            <button type="button" class="cp-copy" data-copy="yushanghai2001@gmail.com" aria-label="copy">复制</button>
+          </div>
+          
+        </div>
+        
+        <div class="cp-qr-wrap">
+          <img class="cp-qr" src="/static/img/wechat-qr-yu.png" alt="WeChat QR code" loading="lazy">
+          <span class="cp-qr-tip">微信扫码添加</span>
+        </div>
+        
+      </section>
+      
+      
+      
+      <div class="home-video-list reveal">
+        <div class="hvl-head"><span class="hvl-title"><i class="dot"></i>视频</span></div>
+        
+        <a class="hvl-item" href="/videos#v1" title="设备介绍：CyberKnife 射波刀">
+          <span class="hvl-thumb">
+            <video src="/static/uploads/videos/syber-knife.mp4#t=0.1" preload="metadata" muted playsinline></video>
+            <span class="hvl-play">▶</span>
+            <span class="hvl-dur">5:39</span>
+          </span>
+          <span class="hvl-info"><strong>设备介绍：CyberKnife 射波刀</strong></span>
+        </a>
+        
+        <a class="hvl-item" href="/videos#v2" title="设备介绍：TOMT-C">
+          <span class="hvl-thumb">
+            <video src="/static/uploads/videos/tomt-c.mp4#t=0.1" preload="metadata" muted playsinline></video>
+            <span class="hvl-play">▶</span>
+            <span class="hvl-dur">2:23</span>
+          </span>
+          <span class="hvl-info"><strong>设备介绍：TOMT-C</strong></span>
+        </a>
+        
+        <a class="hvl-item" href="/videos#v3" title="设备介绍：ZAP-X">
+          <span class="hvl-thumb">
+            <video src="/static/uploads/videos/zap-x-1.mp4#t=0.1" preload="metadata" muted playsinline></video>
+            <span class="hvl-play">▶</span>
+            <span class="hvl-dur">3:08</span>
+          </span>
+          <span class="hvl-info"><strong>设备介绍：ZAP-X</strong></span>
+        </a>
+        
+        <a class="hvl-item" href="/videos#v4" title="设备介绍：ZAP-X（第2部）">
+          <span class="hvl-thumb">
+            <video src="/static/uploads/videos/zap-x-2.mp4#t=0.1" preload="metadata" muted playsinline></video>
+            <span class="hvl-play">▶</span>
+            <span class="hvl-dur">5:01</span>
+          </span>
+          <span class="hvl-info"><strong>设备介绍：ZAP-X（第2部）</strong></span>
+        </a>
+        
+        <a class="hvl-more" href="/videos">更多视频 →</a>
+      </div>
+      
+    </section>
+  </div>
+  <div class="col-right">
+    <section id="featured" class="sec">
+      <div class="sec-head reveal">
+        <h2 class="sec-h"><i class="dot"></i>精选文章</h2>
+        <a class="viewall" href="/blog">查看全部 →</a>
+      </div>
+      <div class="cards">
+        
+        <div class="card feat reveal">
+          <div class="date"><span class="mon">Dec</span><span class="day">15</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/brain-metastasis-srs">脑转移瘤一定要开颅吗？立体定向放射外科一次讲清</a></h3>
+            <p class="c-exc">脑转移瘤不一定都要开颅。病灶少、体积小时，立体定向放射外科（SRS）用一次到几次精准照射控制肿瘤，不开刀、恢复快，文章讲清适应情形与常见疑问。</p>
+            <div class="c-meta"><span class="by">作者: 于上海 · 医学物理师</span><span class="sep">/</span><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>6 分钟阅读</span></div>
+          </div>
+          <div class="c-img"><img src="/static/img/equipment/zap-x_thumb.webp" alt="脑转移瘤一定要开颅吗？立体定向放射外科一次讲清" decoding="async"></div>
+        </div>
+        
+        <div class="card feat reveal">
+          <div class="date"><span class="mon">Dec</span><span class="day">13</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/how-radiotherapy-aims-precisely">放疗为什么能精准打中肿瘤？一位医学物理师的拆解</a></h3>
+            <p class="c-exc">放疗能打得准，靠的是体位固定、薄层定位、计划设计、图像引导和剂量验证一整套流程。医学物理师逐环拆解，讲清每一步在防什么。</p>
+            <div class="c-meta"><span class="by">作者: 于上海 · 医学物理师</span><span class="sep">/</span><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>6 分钟阅读</span></div>
+          </div>
+          <div class="c-img"><img src="/static/img/equipment/linac_thumb.webp" alt="放疗为什么能精准打中肿瘤？一位医学物理师的拆解" decoding="async"></div>
+        </div>
+        
+        <div class="card feat reveal">
+          <div class="date"><span class="mon">Nov</span><span class="day">28</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/what-is-radiotherapy">放射治疗是什么——原理、类型与适应情形</a></h3>
+            <p class="c-exc">放射治疗利用高能射线精准打击肿瘤细胞。了解外照射与内照射的主要类型、哪些情形适合放疗，以及现代精准放疗如何保护正常组织。</p>
+            <div class="c-meta"><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>3 分钟阅读</span></div>
+          </div>
+          <div class="c-img"><img src="/static/img/equipment/linac_thumb.webp" alt="放射治疗是什么——原理、类型与适应情形" decoding="async"></div>
+        </div>
+        
+        <div class="card feat reveal">
+          <div class="date"><span class="mon">Nov</span><span class="day">26</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/radiotherapy-process">放疗全流程：从定位到治疗结束</a></h3>
+            <p class="c-exc">一次完整的放疗要经过模拟定位、计划设计、治疗验证和分次执行四个阶段。了解每个环节会发生什么，单次治疗大约只需10分钟左右。</p>
+            <div class="c-meta"><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>3 分钟阅读</span></div>
+          </div>
+          <div class="c-img"><img src="/static/img/articles/radiotherapy-journey_thumb.webp" alt="放疗全流程：从定位到治疗结束" decoding="async"></div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section id="recent" class="sec">
+      <div class="sec-head reveal">
+        <h2 class="sec-h"><i class="dot"></i>最近更新</h2>
+        <a class="viewall" href="/blog">查看全部 →</a>
+      </div>
+      <div class="cards">
+        
+        <div class="card reveal">
+          <div class="date"><span class="mon">Dec</span><span class="day">11</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/nasopharyngeal-cancer-radiotherapy-first">鼻咽癌为什么首选放疗？三个原因讲明白</a></h3>
+            <p class="c-exc">鼻咽癌首选放疗有三个原因：位置深、手术难切净；肿瘤对射线敏感；颈部淋巴引流区需一并处理。调强放疗能保护腮腺、脊髓等正常组织。</p>
+            <div class="c-meta"><span class="by">作者: 于上海 · 医学物理师</span><span class="sep">/</span><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>4 分钟阅读</span></div>
+          </div>
+          <div class="c-img small"><img src="/static/img/cancer-types/nasopharyngeal_thumb.webp" alt="鼻咽癌为什么首选放疗？三个原因讲明白" decoding="async" loading="lazy"></div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="date"><span class="mon">Dec</span><span class="day">9</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/radiotherapy-follow-up-schedule">放疗结束后多久复查？一张随访时间表讲清楚</a></h3>
+            <p class="c-exc">放疗结束后一般在 1 个月左右首次复查，之后按病种定期随访。文章给出常见复查节奏、检查项目，以及哪些症状需要提前就诊。</p>
+            <div class="c-meta"><span class="by">作者: 于上海 · 医学物理师</span><span class="sep">/</span><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>3 分钟阅读</span></div>
+          </div>
+          <div class="c-img small"><img src="/static/img/articles/radiotherapy-journey_thumb.webp" alt="放疗结束后多久复查？一张随访时间表讲清楚" decoding="async" loading="lazy"></div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="date"><span class="mon">Dec</span><span class="day">7</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/radiotherapy-nutrition-head-neck">放疗期间怎么吃？头颈部患者的饮食与营养要点</a></h3>
+            <p class="c-exc">头颈部放疗期间，吃得下、吃得够比盲目忌口更重要。文章给出高蛋白软食、少量多餐、口腔护理等实用建议，以及何时需要营养科介入。</p>
+            <div class="c-meta"><span class="by">作者: 于上海 · 医学物理师</span><span class="sep">/</span><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>3 分钟阅读</span></div>
+          </div>
+          <div class="c-img small"><img src="/static/img/articles/radiotherapy-nutrition_thumb.webp" alt="放疗期间怎么吃？头颈部患者的饮食与营养要点" decoding="async" loading="lazy"></div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="date"><span class="mon">Nov</span><span class="day">24</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/radiotherapy-preparation">放疗前的准备清单：这些事提前做</a></h3>
+            <p class="c-exc">头颈部放疗前要处理牙齿，盆腔放疗前要做好肠道膀胱准备，治疗期间保持体重与体位稳定——放疗前的充分准备能让治疗更精准、更顺利。</p>
+            <div class="c-meta"><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>3 分钟阅读</span></div>
+          </div>
+          <div class="c-img small"><img src="/static/img/articles/radiotherapy-preparation_thumb.webp" alt="放疗前的准备清单：这些事提前做" decoding="async" loading="lazy"></div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="date"><span class="mon">Nov</span><span class="day">22</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/radiotherapy-side-effects">放疗副作用应对：皮肤护理与症状管理</a></h3>
+            <p class="c-exc">放疗副作用多与照射部位相关，且大多可控、可缓解。掌握皮肤护理要点、每周复查血常规、及时向医生反馈，绝大多数患者都能顺利完成治疗。</p>
+            <div class="c-meta"><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>3 分钟阅读</span></div>
+          </div>
+          <div class="c-img small"><img src="/static/img/equipment/tomo_thumb.webp" alt="放疗副作用应对：皮肤护理与症状管理" decoding="async" loading="lazy"></div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="date"><span class="mon">Nov</span><span class="day">20</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/radiotherapy-nutrition">放疗期间的营养与饮食：怎么吃才对</a></h3>
+            <p class="c-exc">放疗期间没有绝对的饮食禁忌，核心是加强营养：高蛋白、充足热量与维生素。&#34;吃太好会喂大肿瘤&#34;是误区，营养不良才会影响疗效。</p>
+            <div class="c-meta"><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>3 分钟阅读</span></div>
+          </div>
+          <div class="c-img small"><img src="/static/img/articles/radiotherapy-nutrition_thumb.webp" alt="放疗期间的营养与饮食：怎么吃才对" decoding="async" loading="lazy"></div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="date"><span class="mon">Nov</span><span class="day">18</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/radiotherapy-myths">放疗常见误区与生活问答</a></h3>
+            <p class="c-exc">外照射治疗后体内没有辐射，不会影响家人；副作用大多可控；治疗结束后1个月复查并长期随访——一次说清患者最关心的问题。</p>
+            <div class="c-meta"><a class="cat" href="/category/radiotherapy">放疗科普</a><span class="sep">/</span><span>3 分钟阅读</span></div>
+          </div>
+          <div class="c-img small"><img src="/static/img/articles/radiotherapy-myths_thumb.webp" alt="放疗常见误区与生活问答" decoding="async" loading="lazy"></div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="date"><span class="mon">Jun</span><span class="day">30</span></div>
+          <div class="c-body">
+            <h3 class="c-title"><a class="stretched" href="/blog/blood-cancer">血癌——概述与关键事实</a></h3>
+            <p class="c-exc">一组起源于造血干细胞的恶性疾病，包括白血病、淋巴瘤与骨髓瘤。</p>
+            <div class="c-meta"><a class="cat" href="/category/blood-lymph-system">血液与淋巴系统癌症</a><span class="sep">/</span><span>2 分钟阅读</span></div>
+          </div>
+          <div class="c-img small"><img src="/static/img/cancer-types/blood-cancer_thumb.webp" alt="血癌——概述与关键事实" decoding="async" loading="lazy"></div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section id="categories" class="sec">
+      <div class="sec-head reveal"><h2 class="sec-h"><i class="dot"></i>肿瘤分类</h2></div>
+      <div class="cat-grid">
+        
+        <a class="cat-card reveal" href="/category/head-neck">
+          <h3>头颈部癌症</h3>
+          <p>发生于头部与颈部的恶性肿瘤，包括喉、鼻腔鼻窦、鼻咽、口腔口咽及唾液腺等部位。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/lung-chest">
+          <h3>肺与胸部癌症</h3>
+          <p>发生于肺脏及胸腔器官的恶性肿瘤，其中肺癌是全球发病与死亡居首位的癌症。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/breast">
+          <h3>乳腺癌症</h3>
+          <p>发生于乳腺组织的癌症，是女性最常见的恶性肿瘤，男性亦可发病。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/digestive-system">
+          <h3>消化系统癌症</h3>
+          <p>发生于消化道及其附属器官（肝、胆、胰等）的癌症，是癌症发病与死亡的重要类别。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/urinary-system">
+          <h3>泌尿系统癌症</h3>
+          <p>发生于肾脏、膀胱及尿路上皮的恶性肿瘤，常见症状为血尿。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/reproductive-system">
+          <h3>生殖系统癌症</h3>
+          <p>发生于男女生殖器官的癌症，包括宫颈、子宫内膜、卵巢、前列腺、睾丸等部位。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/endocrine-system">
+          <h3>内分泌系统癌症</h3>
+          <p>发生于内分泌腺体的肿瘤，包括甲状腺、肾上腺、垂体及全身各处的神经内分泌细胞。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/skin">
+          <h3>皮肤癌症</h3>
+          <p>发生于皮肤的恶性肿瘤，主要包括基底细胞癌、鳞状细胞癌与黑色素瘤，多与紫外线照射相关。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/bone-soft-tissue">
+          <h3>骨与软组织癌症</h3>
+          <p>发生于骨骼、肌肉、脂肪、血管等间叶组织的恶性肿瘤，统称为肉瘤。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/eye">
+          <h3>眼部癌症</h3>
+          <p>发生于眼球及其周围组织的恶性肿瘤，包括眼内黑色素瘤与视网膜母细胞瘤。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/brain-nervous-system">
+          <h3>脑与神经系统癌症</h3>
+          <p>发生于脑、脊髓及神经系统的肿瘤，成人以胶质母细胞瘤、脑膜瘤多见，儿童则有其特殊类型。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/blood-lymph-system">
+          <h3>血液与淋巴系统癌症</h3>
+          <p>发生于造血系统、淋巴结与淋巴组织的恶性肿瘤，包括白血病、淋巴瘤与多发性骨髓瘤。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/other-cancers">
+          <h3>其他癌症</h3>
+          <p>不属于上述身体系统分类的癌症，包括原发灶不明癌及各类罕见癌症、癌症亚型与癌前病变。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/younger-people">
+          <h3>年轻人群癌症</h3>
+          <p>儿童与青少年所患的癌症，在类型、病因与治疗策略上均与成人常见癌症不同。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+        <a class="cat-card reveal" href="/category/radiotherapy">
+          <h3>放疗科普</h3>
+          <p>放射治疗的患者教育专题：治疗流程、副作用管理、营养与常见问答。</p>
+          <span class="cat-go">→</span>
+        </a>
+        
+      </div>
+    </section>
+  </div>
+</main>
+<section class="home-bottom">
+  <div class="hb-in">
+    <section id="newsletter" class="nl reveal">
+      
+      <h2>抢先获得独家洞察。加入订阅列表。</h2>
+      <form class="nl-form" onsubmit="return false"><input type="email" placeholder="Email" aria-label="email"><button type="button" onclick="location.href='mailto:yushanghai2001@gmail.com?subject=Subscribe'">Subscribe</button></form>
+      
+      <p class="nl-hint">只发干货，一键即可退订。</p>
+    </section>
+    <section id="contact" class="contact reveal">
+      <h2>联系方式</h2>
+      <a class="ct-item" href="mailto:yushanghai2001@gmail.com">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        <span>yushanghai2001@gmail.com</span></a>
+      <a class="ct-item" href="https://facebook.com/example" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.6H7.5V14h2.8v8h3.2z"/></svg>
+        <span>Facebook</span></a>
+      <a class="ct-item" href="https://tiktok.com/@example" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19.6 7.1a5.7 5.7 0 0 1-3.4-1.9A5.7 5.7 0 0 1 14.8 2h-3.2v12.9a3 3 0 1 1-2.1-2.9V8.7a6.3 6.3 0 1 0 5.4 6.2V9.4a8.9 8.9 0 0 0 4.7 1.3V7.1z"/></svg>
+        <span>TikTok</span></a>
+      <div class="ct-item ct-static">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8.7 4C4.9 4 1.8 6.6 1.8 9.9c0 1.9 1 3.5 2.7 4.6l-.7 2.2 2.5-1.3c.8.2 1.6.4 2.4.4h.4a5.5 5.5 0 0 1-.2-1.5c0-3.1 2.9-5.6 6.4-5.6h.4C15 6.2 12.2 4 8.7 4zM6.4 7.3a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.7 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.3 10c-3.2 0-5.8 2.2-5.8 4.9 0 2.7 2.6 4.9 5.8 4.9.7 0 1.3-.1 1.9-.3l2.1 1.1-.6-1.8a4.9 4.9 0 0 0 2.3-4c0-2.6-2.6-4.8-5.7-4.8zm-1.9 2.7a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.8 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/></svg>
+        <span>WeChat ID：zhongliuke120120120</span>
+        <img class="ct-qr" src="/static/img/wechat-qr-yu.png" alt="WeChat QR">
+      </div>
+    </section>
+  </div>
+</section>
+<script>
+(function(){
+  var v = document.getElementById('homeIntroVideo');
+  if(!v) return;
+  var want = "zh";
+  function activate(){
+    var tracks = v.textTracks;
+    if(!tracks) return;
+    for(var i=0;i<tracks.length;i++){
+      tracks[i].mode = (tracks[i].language === want) ? 'showing' : 'disabled';
+    }
+  }
+  // 语言切换依赖页面刷新，这里按当前页面语言激活对应字幕
+  if(v.readyState >= 1) activate();
+  else v.addEventListener('loadedmetadata', activate);
+  v.addEventListener('loadeddata', activate);
+})();
+(function(){
+  function copyVal(val, done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(val).then(done).catch(function(){ fallback(val, done); });
+    } else { fallback(val, done); }
+  }
+  function fallback(val, done){
+    var ta = document.createElement('textarea');
+    ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  function bind(btn, attr){
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute(attr) || '';
+      var old = btn.textContent;
+      copyVal(val, function(){
+        btn.textContent = '✓';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+      });
+    });
+  }
+  bind(document.querySelector('.wx-copy'), 'data-wx');
+  document.querySelectorAll('.cp-copy').forEach(function(b){ bind(b, 'data-copy'); });
+})();
+</script>
+
+<footer>
+  <div class="ft-in">
+    <div class="ft-word reveal"><a class="logo" href="/" style="color:#041626">Perspect<span class="idot">ı<span class="bdot"></span></span>ve</a></div>
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="logo" href="/" style="color:#041626">Perspect<span class="idot">ı<span class="bdot"></span></span>ve</a>
+        <p style="color:#041626">为肿瘤患者与家属建立的放疗科普网站，用通俗的语言讲清肿瘤分类与治疗。</p>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col">
+          <a href="/">首页</a>
+          <a href="/about">设备相关</a>
+          <a href="/blog">博客</a>
+          <a href="/radiotherapy">放疗科普</a>
+        </div>
+        <div class="ft-col">
+          <a href="/#featured">精选文章</a>
+          <a href="/categories">肿瘤分类</a>
+          <a href="/videos">视频</a>
+          <a href="/#newsletter">订阅</a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-disclaimer">本站内容仅供科普与就医沟通参考，不构成诊断或治疗建议；具体方案请以主诊医生意见为准。</div>
+    <div class="ft-bot">
+      <span>© 2026 Perspective — 版权所有</span>
+      <span class="ft-legal"><a href="/privacy">隐私政策</a><a href="/terms">服务条款</a><a href="/editorial-policy">编辑准则</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/static/app.js"></script>
+
+<!-- ===== static lang switch (auto-generated) ===== -->
+<script>
+(function(){
+  var LANGS = ["zh", "en", "ru", "vi"], DEF = "zh", LANG = "zh";
+  // 不在这里写 localStorage：只在用户主动切换时记录，避免覆盖语言记忆
+  // 记录当前逻辑目录（url 不变，语言切换靠 fetch index.<lang>.html）
+  function targetUrl(code){
+    var base = location.pathname.replace(/index\.[a-z]{2}\.html$/, '');
+    if(base.charAt(base.length-1) !== '/') base += '/';
+    // 默认语言(zh)只有 index.html，不存在 index.zh.html
+    return base + (code === DEF ? 'index.html' : 'index.' + code + '.html');
+  }
+  function apply(code){
+    if(code === LANG) return;
+    fetch(targetUrl(code), {cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('no lang file');
+      return r.text();
+    }).then(function(html){
+      try{ localStorage.setItem('pp_lang', code); }catch(e){}
+      document.open(); document.write(html); document.close();
+    }).catch(function(){ console.warn('lang switch failed', code); });
+  }
+  // 拦截顶部/移动菜单里的语言按钮
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('.lang-pill a, .menu-langs a');
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    var m = href.match(/\/setlang\/([a-z]{2})/);
+    if(!m) return;
+    e.preventDefault();
+    apply(m[1]);
+  }, true);
+  // 首次进入：若 localStorage 有语言记忆且与当前不同，自动切到记忆语言
+  try{
+    var want = localStorage.getItem('pp_lang');
+    if(want && LANGS.indexOf(want) >= 0 && want !== LANG) apply(want);
+  }catch(e){}
+})();
+</script>
+
+</body>
+</html>

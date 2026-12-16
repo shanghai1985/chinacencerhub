@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="wrap legal-page">
+  <a class="sys-back" href="/">← {{ t('home') }}</a>
+  <div class="legal-head">
+    <h1 class="sec-h"><i class="dot"></i>{{ title }}</h1>
+    <p class="legal-updated">{{ updated_label }}: {{ updated }}</p>
+  </div>
+  <div class="legal-body">
+    {% for sec in sections %}
+    <section class="legal-sec">
+      <h2>{{ sec.h }}</h2>
+      {% for p in sec.p %}<p>{{ p }}</p>{% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

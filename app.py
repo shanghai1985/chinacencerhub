@@ -12,7 +12,8 @@ from equipment_data import DEVICES, ui_entries, NAV_RENAME, INTRO
 from equipment_content_data import ITEM_CONTENT, DEFAULT_IMAGES
 from cancer_types_data import SYSTEMS as CANCER_SYSTEMS
 from cancer_content_data import CANCER_CONTENT
-from rt_content_data import RT_POSTS, RT_FAQS, RT_IMG
+from rt_content_data import RT_POSTS, RT_FAQS, RT_FAQS_I18N, RT_IMG
+from legal_data import LEGAL, UPDATED as LEGAL_UPDATED
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE, 'perspective.db')
@@ -20,6 +21,7 @@ STATIC_IMG = os.path.join(BASE, 'static', 'img')
 DEFAULT_LANG = 'en'
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
+app.config['TEMPLATES_AUTO_RELOAD'] = True  # 模板改动即时生效（无需反复重启服务）
 app.config['MAX_CONTENT_LENGTH'] = 500 * 1024 * 1024  # 500MB，支持视频上传
 UPLOAD_VIDEO = os.path.join(BASE, 'static', 'uploads', 'videos')
 os.makedirs(UPLOAD_VIDEO, exist_ok=True)
@@ -40,6 +42,59 @@ def mediaurl(path):
     if base and path.startswith('/static/'):
         return base.rstrip('/') + path
     return path
+
+
+def _home_cdn():
+    """自我介绍视频/字幕专属 CDN 前缀（如 Cloudflare），独立于 media_base_url。
+    留空则走本地/mediaurl。这样自我介绍视频可单独放 Cloudflare，其他视频仍走 GitHub。"""
+    try:
+        row = db().execute("SELECT value FROM settings WHERE key='home_video_cdn' AND lang=?",
+                           (DEFAULT_LANG,)).fetchone()
+        return (row['value'] or '').strip().rstrip('/') if row else ''
+    except Exception:
+        return ''
+
+
+def home_video_src():
+    """首页自我介绍视频地址：完整 URL 直接用；否则优先专属 CDN，再退回 mediaurl。"""
+    v = s('home_video') or ''
+    if not v:
+        return ''
+    if v.startswith('http'):
+        return v
+    cdn = _home_cdn()
+    if cdn and v.startswith('/static/'):
+        return cdn + v
+    return mediaurl(v)
+
+
+def home_sub_src(lang_code):
+    """自我介绍视频字幕：跟随专属 CDN 前缀，否则走 mediaurl（本地）。"""
+    path = f'/static/subtitles/intro-{lang_code}.vtt'
+    cdn = _home_cdn()
+    if cdn:
+        return cdn + path
+    return mediaurl(path)
+
+
+def video_rows(limit=None):
+    """视频列表（普通短视频，走 GitHub media_base_url）。返回含四语标题/说明的行。"""
+    q = "SELECT * FROM videos WHERE active=1 ORDER BY sort, id"
+    if limit:
+        q += f" LIMIT {int(limit)}"
+    rows = db().execute(q).fetchall()
+    L = cur_lang()
+    out = []
+    for r in rows:
+        i = db().execute('SELECT title,descr FROM video_i18n WHERE video_id=? AND lang=?', (r['id'], L)).fetchone()
+        if not i:
+            i = db().execute('SELECT title,descr FROM video_i18n WHERE video_id=? AND lang=?',
+                             (r['id'], DEFAULT_LANG)).fetchone()
+        src = r['file']
+        out.append(dict(id=r['id'], file=r['file'], duration=r['duration'] or '',
+                        src=src if src.startswith('http') else mediaurl(src),
+                        title=(i['title'] if i else ''), descr=(i['descr'] if i else '')))
+    return out
 
 
 # ---------------------------------------------------------------- DB
@@ -72,6 +127,8 @@ CREATE TABLE IF NOT EXISTS device_items(device_slug TEXT NOT NULL, item_no INTEG
 CREATE TABLE IF NOT EXISTS device_item_posts(device_slug TEXT NOT NULL, item_no INTEGER NOT NULL, post_id INTEGER NOT NULL, sort INTEGER DEFAULT 0, PRIMARY KEY(device_slug,item_no,post_id));
 CREATE TABLE IF NOT EXISTS text_styles(key TEXT NOT NULL, lang TEXT NOT NULL, font TEXT DEFAULT '', color TEXT DEFAULT '', size TEXT DEFAULT '', PRIMARY KEY(key,lang));
 CREATE TABLE IF NOT EXISTS cancer_types(slug TEXT PRIMARY KEY, system_slug TEXT NOT NULL, sort INTEGER DEFAULT 0, name_zh TEXT, name_en TEXT, blurb_zh TEXT, blurb_en TEXT, body_zh TEXT DEFAULT '', body_en TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS videos(id INTEGER PRIMARY KEY AUTOINCREMENT, file TEXT NOT NULL, duration TEXT DEFAULT '', thumb TEXT DEFAULT '', sort INTEGER DEFAULT 0, active INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS video_i18n(video_id INTEGER NOT NULL, lang TEXT NOT NULL, title TEXT, descr TEXT, PRIMARY KEY(video_id, lang));
 """
 
 MONTHS = {m: i+1 for i, m in enumerate(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])}
@@ -203,6 +260,10 @@ def seed():
         'equipment_lead': ('Precision radiotherapy devices, explained.', '常用放射治疗设备一览：从直线加速器到质子重离子，点击查看各类设备与相关文章。'),
         'equipment_related': ('Related articles', '相关文章'),
         'equipment_photo_ph': ('Device photo', '设备图片（后台上传）'),
+        'videos': ('Videos', '视频'), 'all_videos': ('All Videos', '全部视频'),
+        'more_videos': ('More videos', '更多视频'), 'no_videos': ('No videos yet.', '暂无视频。'),
+        'watch': ('Watch', '观看'), 'video_intro': ('Self-introduction', '自我介绍'),
+        'video_clips': ('More clips', '更多片段'),
     }
     for k, (en, zh) in UI.items():
         cur.execute('INSERT INTO ui VALUES(?,?,?)', (k, 'en', en))
@@ -243,6 +304,22 @@ def s(key):
         row = db().execute('SELECT value FROM settings WHERE key=? AND lang=?', (key, DEFAULT_LANG)).fetchone()
     return row['value'] if row else ''
 
+
+def site_url():
+    """对外域名：优先环境变量 SITE_URL，其次后台设置 site_url，最后请求域名。
+    上线后设置 SITE_URL=https://your-domain.com 即可让 canonical/OG/sitemap 全部生效。"""
+    env = (os.environ.get('SITE_URL') or '').strip()
+    if env:
+        return env.rstrip('/')
+    try:
+        row = db().execute("SELECT value FROM settings WHERE key='site_url' AND lang=?",
+                           (DEFAULT_LANG,)).fetchone()
+        if row and (row['value'] or '').strip():
+            return row['value'].strip().rstrip('/')
+    except Exception:
+        pass
+    return request.host_url.rstrip('/')
+
 # ---- 文案样式：字体/颜色/大小（空=默认，跟随主题 CSS）----
 FONT_OPTIONS = [
     ('', '默认（跟随主题）'),
@@ -271,7 +348,13 @@ FIELD_LABELS = {
     'logo_text': '站名 Logo', 'logo_sub': '站名副标题', 'bio_heading': '个人简介大标题',
     'bio_text': '个人简介正文', 'avatar': '头像图片', 'nl_heading': '订阅区标题',
     'nl_hint': '订阅区提示', 'footer_text': '页脚文字', 'about_heading': '关于页标题',
-    'about_body': '关于页正文',
+    'about_body': '关于页正文', 'author_name': '作者姓名', 'author_title': '作者职称',
+    'author_org': '医院/科室', 'author_cred': '资历说明',
+    'site_url': '对外域名（如 https://example.com，留空则用访问域名）',
+    'contact_phone': '联系电话（如 86-19060250784）',
+    'home_video': '首页视频地址（全语言共用）', 'home_video_title': '首页视频标题',
+    'home_video_desc': '首页视频说明',
+    'home_video_cdn': '自我介绍视频专属 CDN 前缀（如 https://xxx.pages.dev，留空=本地/GitHub）',
 }
 
 def sstyle(key):
@@ -300,6 +383,25 @@ def post_i18n_row(pid):
     if not row:
         row = db().execute('SELECT * FROM post_i18n WHERE post_id=? AND lang=?', (pid, DEFAULT_LANG)).fetchone()
     return row
+
+def ct_name(t, L):
+    """癌种名称按语言取列（ru/vi 缺失时回退英文）。"""
+    if L == 'zh': return t['name_zh'] or t['name_en'] or t['slug']
+    if L == 'ru': return t['name_ru'] or t['name_en'] or t['name_zh'] or t['slug']
+    if L == 'vi': return t['name_vi'] or t['name_en'] or t['name_zh'] or t['slug']
+    return t['name_en'] or t['name_zh'] or t['slug']
+
+def ct_blurb(t, L):
+    if L == 'zh': return t['blurb_zh'] or t['blurb_en'] or ''
+    if L == 'ru': return t['blurb_ru'] or t['blurb_en'] or t['blurb_zh'] or ''
+    if L == 'vi': return t['blurb_vi'] or t['blurb_en'] or t['blurb_zh'] or ''
+    return t['blurb_en'] or t['blurb_zh'] or ''
+
+def ct_body(t, L):
+    if L == 'zh': return t['body_zh'] or t['body_en'] or ''
+    if L == 'ru': return t['body_ru'] or t['body_en'] or t['body_zh'] or ''
+    if L == 'vi': return t['body_vi'] or t['body_en'] or t['body_zh'] or ''
+    return t['body_en'] or t['body_zh'] or ''
 
 def cat_i18n_row(cid):
     L = cur_lang()
@@ -335,8 +437,9 @@ def date_parts(dstr):
 @app.context_processor
 def inject():
     return dict(t=t, s=s, sstyle=sstyle, lang=cur_lang(), langs=active_langs(),
-                fmt_date=fmt_date, date_parts=date_parts,
-                FONT_OPTIONS=FONT_OPTIONS, FIELD_LABELS=FIELD_LABELS)
+                fmt_date=fmt_date, date_parts=date_parts, now_year=date.today().year,
+                site_url=site_url(), FONT_OPTIONS=FONT_OPTIONS, FIELD_LABELS=FIELD_LABELS,
+                home_video_src=home_video_src, home_sub_src=home_sub_src, video_rows=video_rows)
 
 # ---------------------------------------------------------------- front
 def post_cards(where='1=1', params=(), limit=None, featured_only=False):
@@ -349,8 +452,11 @@ def post_cards(where='1=1', params=(), limit=None, featured_only=False):
         i18 = post_i18n_row(r['id'])
         c = db().execute('SELECT * FROM categories WHERE id=?', (r['category_id'],)).fetchone()
         ci = cat_i18n_row(r['category_id']) if c else None
+        img = r['image'] or ''
+        thumb = re.sub(r'\.(png|jpe?g|webp)$', '_thumb.webp', img, flags=re.I) if img else ''
         out.append(dict(post=r, title=i18['title'] if i18 else r['slug'], excerpt=i18['excerpt'] if i18 else '',
-                        cat_name=(ci['name'] if ci else ''), cat_slug=(c['slug'] if c else ''), cat_id=r['category_id']))
+                        cat_name=(ci['name'] if ci else ''), cat_slug=(c['slug'] if c else ''),
+                        cat_id=r['category_id'], thumb=thumb))
     return out
 
 @app.context_processor
@@ -375,7 +481,12 @@ def inject_meta_desc():
     desc = ''
     try:
         if path == '/':
-            desc = s('logo_sub') or ''
+            desc = {
+                'zh': '放疗物理师于长春的患者科普：放疗原理、治疗流程、副作用管理与常见误区。',
+                'en': 'Patient education from a medical physicist in Changchun: how radiotherapy works, treatment steps, side-effect care and common myths.',
+                'ru': 'Образование пациентов от медицинского физика из Чанчуня: принципы лучевой терапии, этапы лечения, побочные эффекты и заблуждения.',
+                'vi': 'Giáo dục bệnh nhân từ chuyên gia vật lý y tế tại Trường Xuân: nguyên lý xạ trị, quy trình, chăm sóc tác dụng phụ và hiểu lầm thường gặp.',
+            }.get(L, '') or s('logo_sub') or ''
         elif path.startswith('/blog/'):
             pid = db().execute('SELECT id FROM posts WHERE slug=? AND active=1',
                                (path.rsplit('/', 1)[1],)).fetchone()
@@ -431,6 +542,11 @@ def home():
 def all_posts():
     return render_template('list.html', title=t('all_posts'), cards=post_cards())
 
+@app.route('/videos')
+def all_videos():
+    """全部视频列表页：自我介绍视频 + 普通短视频。"""
+    return render_template('videos.html', title=t('all_videos'), videos=video_rows())
+
 @app.route('/blog/<slug>')
 def post_page(slug):
     r = db().execute('SELECT * FROM posts WHERE slug=? AND active=1', (slug,)).fetchone()
@@ -465,9 +581,9 @@ def categories_page():
         total += len(types)
         if c['slug'] == 'younger-people' or c['slug'] == 'radiotherapy':
             YP_IMG = {'childhood-cancer': 'childhood', 'adolescents-young-adults': 'adolescents'}
-            yp_cards = [dict(slug=t['slug'], name=(t['name_zh'] if L == 'zh' else t['name_en']) or t['slug'],
+            yp_cards = [dict(slug=t['slug'], name=ct_name(t, L),
                              en=t['name_en'] or '',
-                             blurb=(t['blurb_zh'] if L == 'zh' else t['blurb_en']) or '',
+                             blurb=ct_blurb(t, L),
                              img=f'/static/img/cancer-systems/{YP_IMG.get(t["slug"], "younger-people")}.svg')
                         for t in types]
         else:
@@ -475,16 +591,16 @@ def categories_page():
                                 name=(i['name'] if i else c['slug']), descr=(i['descr'] if i else ''),
                                 count=len(types),
                                 types=[dict(slug=t['slug'],
-                                            name=(t['name_zh'] if L == 'zh' else t['name_en']) or t['slug'],
+                                            name=ct_name(t, L),
                                             en=t['name_en'] or '',
-                                            blurb=(t['blurb_zh'] if L == 'zh' else t['blurb_en']) or '')
+                                            blurb=ct_blurb(t, L))
                                        for t in types]))
     # 最常见肿瘤（对齐 cancer.html「Most common cancers」快捷链接）
     COMMON = ['breast-cancer', 'colorectal-cancer', 'lung-cancer', 'prostate-cancer', 'skin-cancer']
     rows = db().execute(f"SELECT * FROM cancer_types WHERE slug IN ({','.join('?' * len(COMMON))})",
                         COMMON).fetchall()
     order = {s: i for i, s in enumerate(COMMON)}
-    common = [dict(slug=t['slug'], name=(t['name_zh'] if L == 'zh' else t['name_en']) or t['slug'])
+    common = [dict(slug=t['slug'], name=ct_name(t, L))
               for t in sorted(rows, key=lambda r: order[r['slug']])]
     return render_template('categories.html', systems=systems, yp_cards=yp_cards,
                            total_types=total, common=common)
@@ -498,20 +614,42 @@ def category_page(slug):
     ci = cat_i18n_row(c['id'])
     L = cur_lang()
     types = db().execute('SELECT * FROM cancer_types WHERE system_slug=? ORDER BY sort', (slug,)).fetchall()
-    type_rows = [dict(t=t, name=(t['name_zh'] if L == 'zh' else t['name_en']) or t['slug'],
-                      blurb=(t['blurb_zh'] if L == 'zh' else t['blurb_en']) or '') for t in types]
+    type_rows = [dict(t=t, name=ct_name(t, L),
+                      blurb=ct_blurb(t, L)) for t in types]
     cards = post_cards(where='category_id=?', params=(c['id'],))
     return render_template('system_detail.html',
                            title=(ci['name'] if ci else slug), sub=(ci['descr'] if ci else ''),
                            types=type_rows, cards=cards, system_slug=slug)
 
+def _rt_bold_escaped(s):
+    """把纯文本里的 **加粗** 转义后转为 <strong>。"""
+    parts = re.split(r'\*\*(.+?)\*\*', str(s or ''))
+    return ''.join(f'<strong>{escape(p)}</strong>' if i % 2 else escape(p)
+                   for i, p in enumerate(parts))
+
+
+_RT_LINK_RE = re.compile(r'\[([^\]\n]{1,120})\]\((/[^\s)]{1,200})\)')
+_RT_LINK_SAFE_RE = re.compile(r'/[A-Za-z0-9_\-/#]*')
+
+
 @app.template_filter('rtbold')
 def rt_bold(s):
-    """正文段落安全渲染：转义后把 **加粗** 转为 <strong>（V3.2）。"""
-    parts = re.split(r'\*\*(.+?)\*\*', str(s or ''))
-    out = ''.join(f'<strong>{escape(p)}</strong>' if i % 2 else escape(p)
-                  for i, p in enumerate(parts))
-    return Markup(out)
+    """正文段落安全渲染：转义后把 **加粗** 转为 <strong>，
+    并把 [标题](/站内路径) 转为可点击站内链接（仅允许站内安全路径，V12.4）。"""
+    text = str(s or '')
+    out = []
+    pos = 0
+    for m in _RT_LINK_RE.finditer(text):
+        out.append(_rt_bold_escaped(text[pos:m.start()]))
+        label, href = m.group(1), m.group(2)
+        if _RT_LINK_SAFE_RE.fullmatch(href):
+            out.append('<a class="p-link" href="%s">%s</a>'
+                       % (escape(href), _rt_bold_escaped(label)))
+        else:
+            out.append(escape(m.group(0)))
+        pos = m.end()
+    out.append(_rt_bold_escaped(text[pos:]))
+    return Markup(''.join(out))
 
 @app.route('/radiotherapy')
 def radiotherapy_page():
@@ -519,7 +657,8 @@ def radiotherapy_page():
     L = cur_lang()
     c = db().execute("SELECT id FROM categories WHERE slug='radiotherapy' AND active=1").fetchone()
     cards = post_cards(where='category_id=?', params=(c['id'],)) if c else []
-    faqs = [dict(q=q, a=a) for q, a in RT_FAQS]
+    faq_list = RT_FAQS_I18N.get(L) or RT_FAQS
+    faqs = [dict(q=q, a=a) for q, a in faq_list]
     return render_template('radiotherapy.html', cards=cards, faqs=faqs)
 
 def _type_img(slug):
@@ -543,11 +682,11 @@ def cancer_type_page(slug):
     idx = next((i for i, x in enumerate(c) if x['slug'] == slug), 0)
     prev_t = c[idx-1] if idx > 0 else None
     next_t = c[idx+1] if idx < len(c)-1 else None
-    name = (t['name_zh'] if L == 'zh' else t['name_en']) or slug
+    name = ct_name(t, L)
     en_name = t['name_en'] or ''
     zh_name = t['name_zh'] or ''
-    blurb = (t['blurb_zh'] if L == 'zh' else t['blurb_en']) or ''
-    body = (t['body_zh'] if L == 'zh' else t['body_en']) or ''
+    blurb = ct_blurb(t, L)
+    body = ct_body(t, L)
     body_paras = [p.strip() for p in body.split('\n\n') if p.strip()]
     # 相关文章：本癌种文章优先，其余用同系统其他癌种文章补足
     sys_cat = db().execute('SELECT id FROM categories WHERE slug=?', (t['system_slug'],)).fetchone()
@@ -559,15 +698,63 @@ def cancer_type_page(slug):
     else:
         more = []
     cards += more[:max(0, 3 - len(cards))]
+    prev_n = dict(prev_t) if prev_t else None
+    next_n = dict(next_t) if next_t else None
+    if prev_n: prev_n['name'] = ct_name(prev_t, L)
+    if next_n: next_n['name'] = ct_name(next_t, L)
     return render_template('cancer_type.html', name=name, en_name=en_name, zh_name=zh_name,
                            blurb=blurb, body_paras=body_paras,
                            src_status=CANCER_CONTENT.get(slug, {}).get('status', 'ok'),
                            system_name=(sci['name'] if sci else t['system_slug']),
-                           system_slug=t['system_slug'], prev=prev_t, next=next_t,
+                           system_slug=t['system_slug'], prev=prev_n, next=next_n,
                            L=L, cards=cards, type_img=_type_img(slug))
 
 def device_image_map():
     return {r['slug']: r['image'] for r in db().execute('SELECT slug,image FROM devices WHERE image IS NOT NULL AND image != ""').fetchall()}
+
+@app.route('/privacy')
+@app.route('/terms')
+@app.route('/editorial-policy')
+def legal_page():
+    """法律与编辑政策页面（四语，人工撰写）。"""
+    key = request.path.strip('/')
+    L = cur_lang()
+    data = LEGAL.get(key, {}).get(L) or LEGAL.get(key, {}).get(DEFAULT_LANG) or {}
+    return render_template('legal.html', title=data.get('title', key),
+                           sections=data.get('sections', []),
+                           updated_label=data.get('updated_label', 'Updated'),
+                           updated=LEGAL_UPDATED)
+
+@app.route('/favicon.ico')
+def favicon_ico():
+    return app.send_static_file('img/favicon.ico')
+
+@app.route('/robots.txt')
+def robots():
+    base = site_url()
+    body = ("User-agent: *\nAllow: /\n"
+            "Disallow: /admin\nDisallow: /setlang/\n"
+            f"Sitemap: {base}/sitemap.xml\n")
+    return app.response_class(body, mimetype='text/plain; charset=utf-8')
+
+@app.route('/sitemap.xml')
+def sitemap():
+    base = site_url()
+    urls = ['/', '/blog', '/categories', '/radiotherapy', '/about',
+            '/privacy', '/terms', '/editorial-policy']
+    for r in db().execute('SELECT slug FROM posts WHERE active=1'):
+        urls.append('/blog/' + r['slug'])
+    for r in db().execute('SELECT slug FROM cancer_types'):
+        urls.append('/cancer/' + r['slug'])
+    for r in db().execute("SELECT slug FROM categories WHERE active=1 AND slug NOT LIKE '\\_\\_cancer%' ESCAPE '\\'"):
+        urls.append('/category/' + r['slug'])
+    today = date.today().isoformat()
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in dict.fromkeys(urls):
+        lines.append(f'  <url><loc>{base}{u}</loc><lastmod>{today}</lastmod></url>')
+    lines.append('</urlset>')
+    return app.response_class('\n'.join(lines), mimetype='application/xml; charset=utf-8')
 
 @app.route('/about')
 def about():
@@ -778,6 +965,8 @@ def admin_export():
     cats = [dict(r) for r in db().execute('SELECT * FROM categories WHERE active=1').fetchall()]
     cat_i18n = [dict(r) for r in db().execute('SELECT * FROM category_i18n').fetchall()]
     ctypes = [dict(r) for r in db().execute('SELECT * FROM cancer_types').fetchall()]
+    vids = [dict(r) for r in db().execute('SELECT * FROM videos ORDER BY sort, id').fetchall()]
+    vid_i18n = [dict(r) for r in db().execute('SELECT * FROM video_i18n').fetchall()]
     st = {}
     for r in db().execute('SELECT * FROM settings').fetchall():
         st.setdefault(r['key'], {})[r['lang']] = r['value']
@@ -786,15 +975,17 @@ def admin_export():
     dump('categories.json', cats)
     dump('category_i18n.json', cat_i18n)
     dump('cancer_types.json', ctypes)
+    dump('videos.json', vids)
+    dump('video_i18n.json', vid_i18n)
     dump('settings.json', st)
     # 媒体清单（供 Cloudflare R2/Pages 上传：图片 + 视频，均相对 static/）
     media = []
-    for root in ('img', 'uploads'):
+    for root in ('img', 'uploads', 'subtitles'):
         d = os.path.join(BASE, 'static', root)
         for dp, _, fns in os.walk(d):
             for fn in fns:
                 if os.path.splitext(fn)[1].lower() in ('.webp', '.jpg', '.jpeg', '.png', '.gif', '.svg',
-                                                       '.mp4', '.webm', '.mov', '.m4v', '.ogv'):
+                                                       '.mp4', '.webm', '.mov', '.m4v', '.ogv', '.vtt'):
                     media.append(f'/static/{os.path.relpath(os.path.join(dp, fn), os.path.join(BASE, "static")).replace(os.sep, "/")}')
     dump('media-manifest.json', sorted(media))
     flash(f'导出完成：site-data/ 共 7 个文件，媒体清单 {len(media)} 项')
@@ -886,10 +1077,74 @@ def admin_cat_edit(cid=None):
     i18ns = {r['lang']: r for r in db().execute('SELECT * FROM category_i18n WHERE cat_id=?', (cid,)).fetchall()} if cid else {}
     return render_template('admin/category_edit.html', cat=cat, langs=langs, i18ns=i18ns)
 
+
+# ---------------------------------------------------------------- admin videos
+@app.route('/admin/videos')
+def admin_videos():
+    admin_required()
+    rows = db().execute('SELECT * FROM videos ORDER BY sort, id').fetchall()
+    L = DEFAULT_LANG
+    out = []
+    for r in rows:
+        i = db().execute('SELECT title FROM video_i18n WHERE video_id=? AND lang=?', (r['id'], L)).fetchone()
+        out.append(dict(id=r['id'], file=r['file'], duration=r['duration'], sort=r['sort'],
+                        active=r['active'], title=(i['title'] if i else r['file'].split('/')[-1])))
+    return render_template('admin/videos.html', videos=out)
+
+
+@app.route('/admin/videos/new', methods=['GET', 'POST'])
+@app.route('/admin/videos/<int:vid>/edit', methods=['GET', 'POST'])
+def admin_video_edit(vid=None):
+    admin_required()
+    v = db().execute('SELECT * FROM videos WHERE id=?', (vid,)).fetchone() if vid else None
+    langs = [r['code'] for r in active_langs()]
+    if request.method == 'POST':
+        f = request.form
+        vfile = (f.get('file') or '').strip()
+        up = request.files.get('video_file')
+        if up and up.filename:
+            ext = os.path.splitext(up.filename)[1].lower()
+            if ext in ALLOWED_VIDEO_EXT:
+                fname = f"clip-{uuid.uuid4().hex[:6]}{ext}"
+                up.save(os.path.join(UPLOAD_VIDEO, fname))
+                vfile = f'/static/uploads/videos/{fname}'
+        if not vfile:
+            flash('请填写视频地址或上传视频')
+            return redirect(request.path)
+        if v:
+            db().execute('UPDATE videos SET file=?,duration=?,sort=?,active=? WHERE id=?',
+                         (vfile, (f.get('duration') or '').strip(), int(f.get('sort') or 0), 1 if f.get('active') else 0, vid))
+        else:
+            db().execute('INSERT INTO videos(file,duration,sort,active) VALUES(?,?,?,?)',
+                         (vfile, (f.get('duration') or '').strip(), int(f.get('sort') or 0), 1 if f.get('active') else 0))
+            vid = db().execute('SELECT last_insert_rowid()').fetchone()[0]
+        for L in langs:
+            db().execute('INSERT INTO video_i18n(video_id,lang,title,descr) VALUES(?,?,?,?) '
+                         'ON CONFLICT(video_id,lang) DO UPDATE SET title=excluded.title, descr=excluded.descr',
+                         (vid, L, f.get(f'title_{L}', ''), f.get(f'descr_{L}', '')))
+        db().commit()
+        flash('视频已保存')
+        return redirect(url_for('admin_videos'))
+    i18ns = {r['lang']: r for r in db().execute('SELECT * FROM video_i18n WHERE video_id=?', (vid,)).fetchall()} if vid else {}
+    return render_template('admin/video_edit.html', video=v, langs=langs, i18ns=i18ns)
+
+
+@app.route('/admin/videos/<int:vid>/delete', methods=['POST'])
+def admin_video_delete(vid):
+    admin_required()
+    db().execute('DELETE FROM video_i18n WHERE video_id=?', (vid,))
+    db().execute('DELETE FROM videos WHERE id=?', (vid,))
+    db().commit()
+    flash('视频已删除')
+    return redirect(url_for('admin_videos'))
+
+
 SETTINGS_KEYS = ['logo_text', 'logo_sub', 'bio_heading', 'bio_text', 'avatar', 'nl_heading', 'nl_hint',
                  'footer_text', 'about_heading', 'about_body',
-                 'contact_email', 'contact_fb', 'contact_tiktok', 'contact_wechat',
-                 'contact_wechat_qr', 'media_base_url']
+                 'author_name', 'author_title', 'author_org', 'author_cred',
+                 'contact_email', 'contact_phone', 'contact_fb', 'contact_tiktok', 'contact_wechat',
+                 'contact_wechat_qr', 'media_base_url', 'site_url',
+                 'home_video', 'home_video_title', 'home_video_desc', 'home_video_cdn']
 
 @app.route('/admin/settings', methods=['GET', 'POST'])
 def admin_settings():
@@ -914,8 +1169,25 @@ def admin_settings():
             for L in langs:
                 db().execute('INSERT INTO settings(key,lang,value) VALUES(?,?,?) ON CONFLICT(key,lang) DO UPDATE SET value=excluded.value',
                              ('contact_wechat_qr', L, f'/static/img/{fname}'))
+        # 首页视频展示位（V12.2.23）：地址全语言共用，优先文件上传，其次表单地址
+        if f'home_video__{langs[0]}' in f:
+            hv = (f.get(f'home_video__{langs[0]}') or '').strip()
+            hvupl = request.files.get('home_video_file')
+            if hvupl and hvupl.filename:
+                ext = os.path.splitext(hvupl.filename)[1].lower()
+                if ext in ALLOWED_VIDEO_EXT:
+                    fname = f"home-intro-{uuid.uuid4().hex[:6]}{ext}"
+                    hvupl.save(os.path.join(UPLOAD_VIDEO, fname))
+                    hv = f'/static/uploads/videos/{fname}'
+            if hv:
+                for L in langs:
+                    db().execute('INSERT INTO settings(key,lang,value) VALUES(?,?,?) ON CONFLICT(key,lang) DO UPDATE SET value=excluded.value',
+                                 ('home_video', L, hv))
+            else:
+                for L in langs:
+                    db().execute("DELETE FROM settings WHERE key='home_video' AND lang=?", (L,))
         for k in SETTINGS_KEYS:
-            if k == 'avatar': continue
+            if k in ('avatar', 'home_video'): continue
             for L in langs:
                 v = f.get(f'{k}__{L}')
                 if v is None: continue
@@ -1089,13 +1361,29 @@ def migrate_cancer():
             cur.execute('INSERT INTO category_i18n VALUES(?,?,?,?)', (cid, 'en', s['name_en'], s['descr_en']))
             cur.execute('INSERT INTO category_i18n VALUES(?,?,?,?)', (cid, 'zh', s['name_zh'], s['descr_zh']))
     # 3) 癌症类型全量刷新（与数据源保持一致，含正文）
+    # V12.2.22.9 修复：原逻辑每次启动 DELETE+重建，INSERT 只写中英文字段，
+    # 导致重启后已翻译的俄/越字段（name/blurb/body_ru/vi）被清空。
+    # 这里在删除前先备份这些字段，写回时一并恢复，保证迁移幂等不丢翻译。
+    i18n_cols = [c for c in ('name_ru','blurb_ru','body_ru','name_vi','blurb_vi','body_vi')
+                 if c in exist_cols]
+    saved_i18n = {}
+    if i18n_cols:
+        for row in cur.execute('SELECT slug,' + ','.join(i18n_cols) + ' FROM cancer_types').fetchall():
+            saved_i18n[row[0]] = row[1:]
     cur.execute('DELETE FROM cancer_types')
     for s in CANCER_SYSTEMS:
         for i, (slug, zh, en, bzh, ben) in enumerate(s['children']):
             cc = CANCER_CONTENT.get(slug, {})
-            cur.execute('INSERT INTO cancer_types(slug,system_slug,sort,name_zh,name_en,blurb_zh,blurb_en,body_zh,body_en) VALUES(?,?,?,?,?,?,?,?,?)',
+            vals = saved_i18n.get(slug, [''] * len(i18n_cols))
+            cols = 'slug,system_slug,sort,name_zh,name_en,blurb_zh,blurb_en,body_zh,body_en' + ''.join(',' + c for c in i18n_cols)
+            ph = ','.join('?' * (9 + len(i18n_cols)))
+            # V12.2.22.9：数据源里的 BCR::ABL1 会被 i18n-validate 当作占位符误报，统一写法
+            ben_src = (cc.get('en_source', '') or '').replace('BCR:: ABL1', 'BCR-ABL1') \
+                                                     .replace('BCR::ABL1', 'BCR-ABL1') \
+                                                     .replace('BCR: ABL1', 'BCR-ABL1')
+            cur.execute(f'INSERT INTO cancer_types({cols}) VALUES({ph})',
                         (slug, s['slug'], i, zh, en, bzh, ben,
-                         cc.get('zh_body', '') or '', cc.get('en_source', '') or ''))
+                         cc.get('zh_body', '') or '', ben_src) + tuple(vals))
     cat_ids = dict(cur.execute('SELECT slug,id FROM categories').fetchall())
     if not migrated:
         # 4) 重映射文章分类：按文章 slug 查所属系统
@@ -1288,6 +1576,67 @@ migrate_video_column()
 migrate_type_imgs()
 migrate_type_imgs_v4()
 migrate_posts_img_v5()
+
+
+def migrate_posts_img_v6():
+    """V12.2.15：4 篇放疗科普文图不符——营养/误区/准备/流程改用专属插图。
+    必须在 v5 之后执行，并用独立标记保证幂等。"""
+    con = sqlite3.connect(DB)
+    cur = con.cursor()
+    cur.execute("SELECT value FROM settings WHERE key='posts_img_v6'")
+    if cur.fetchone():
+        con.close(); return
+    mapping = {
+        'radiotherapy-nutrition': 'radiotherapy-nutrition.webp',
+        'radiotherapy-myths': 'radiotherapy-myths.webp',
+        'radiotherapy-preparation': 'radiotherapy-preparation.webp',
+        'radiotherapy-process': 'radiotherapy-journey.webp',
+    }
+    d = os.path.join(BASE, 'static', 'img', 'articles')
+    for slug, fn in mapping.items():
+        if os.path.exists(os.path.join(d, fn)):
+            cur.execute('UPDATE posts SET image=? WHERE slug=?',
+                        (f'/static/img/articles/{fn}', slug))
+    cur.execute("INSERT INTO settings(key,lang,value) VALUES('posts_img_v6','en','done')")
+    con.commit(); con.close()
+
+
+migrate_posts_img_v6()
+
+
+def migrate_videos():
+    """V12.2.24：视频列表初始化——把已有短视频录入 videos 表，供首页预览与 /videos 列表使用。
+    幂等：以 settings key 'videos_seed_v1' 标记，仅首次执行；之后由后台管理。"""
+    con = sqlite3.connect(DB)
+    cur = con.cursor()
+    if cur.execute("SELECT 1 FROM settings WHERE key='videos_seed_v1'").fetchone():
+        con.close(); return
+    # 4 段微信短视频（走 mediaurl / GitHub），按原文件名时间戳排序（时长长的在前）
+    seeds = [
+        ('/static/uploads/videos/wx_camera_1793931689321.mp4', '0:07'),
+        ('/static/uploads/videos/wx_camera_1793930416935.mp4', '0:04'),
+        ('/static/uploads/videos/wx_camera_1793931879955.mp4', '0:04'),
+        ('/static/uploads/videos/wx_camera_1793932644210.mp4', '0:01'),
+    ]
+    titles = {
+        'zh': '工作片段', 'en': 'Clip', 'ru': 'Фрагмент', 'vi': 'Đoạn clip',
+    }
+    for idx, (fpath, dur) in enumerate(seeds):
+        if not os.path.exists(os.path.join(BASE, fpath.lstrip('/'))):
+            continue
+        cur.execute('INSERT INTO videos(file,duration,sort,active) VALUES(?,?,?,1)',
+                    (fpath, dur, idx))
+        vid = cur.execute('SELECT last_insert_rowid()').fetchone()[0]
+        for L, base in titles.items():
+            title = f'{base} {idx+1}'
+            cur.execute('INSERT INTO video_i18n(video_id,lang,title,descr) VALUES(?,?,?,?)',
+                        (vid, L, title, ''))
+    cur.execute("INSERT INTO settings(key,lang,value) VALUES('videos_seed_v1','en','done')")
+    con.commit()
+    con.close()
+
+
+migrate_videos()
 
 if __name__ == '__main__':
     from waitress import serve

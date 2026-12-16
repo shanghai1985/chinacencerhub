@@ -15,17 +15,23 @@
 </style>
 <form method="post" class="form" enctype="multipart/form-data">
   {% for k in keys %}
-    {% if k == 'avatar' %}
+    {% if k == 'avatar' or k == 'home_video' or k == 'home_video_cdn' %}
       <fieldset><legend>{{ FIELD_LABELS.get(k, k) }}</legend>
-        <div class="frow"><label>头像 URL</label><input name="avatar__{{ langs[0] }}" value="{{ vals[k].get(langs[0], '') }}" style="max-width:520px">
-        <span class="inline">或上传：<input type="file" name="avatar_file" accept="image/*"></span></div>
+        {% if k == 'home_video_cdn' %}
+        <div class="frow"><label>CDN 前缀</label><input name="home_video_cdn__{{ langs[0] }}" value="{{ vals[k].get(langs[0], '') }}" style="max-width:520px" placeholder="https://your-domain.pages.dev">
+        <p style="font-size:12px;color:#667">设置后，自我介绍视频与字幕改由该 Cloudflare 域名提供（拼接原有 /static/ 路径）；其他视频仍走下方「媒体 CDN」的 media_base_url。留空则视频、字幕都用本地文件。部署时把 static/uploads/videos/intro-yu-shanghai.mp4 与 static/subtitles/ 一起上传到该 CDN 的对应路径即可。</p></div>
+        {% else %}
+        <div class="frow"><label>{{ '头像 URL' if k == 'avatar' else '视频地址（全语言共用）' }}</label><input name="{{ k }}__{{ langs[0] }}" value="{{ vals[k].get(langs[0], '') }}" style="max-width:520px" placeholder="{{ '' if k == 'avatar' else 'https://... 或 /static/uploads/videos/xxx.mp4' }}">
+        <span class="inline">{{ '或上传：' if k == 'avatar' else '或上传视频：' }}<input type="file" name="{{ 'avatar_file' if k == 'avatar' else 'home_video_file' }}" accept="{{ 'image/*' if k == 'avatar' else 'video/*' }}"></span></div>
+        {% if k == 'home_video' %}<p style="font-size:12px;color:#667">支持 mp4/webm/mov（单个 ≤500MB）。上传或填写地址后，首页「个人简介」下方会出现播放器；清空地址并保存即可移除。标题与说明请在下方按语言分别填写，字幕按页面语言自动显示。</p>{% endif %}
+        {% endif %}
       </fieldset>
     {% else %}
     <fieldset><legend>{{ FIELD_LABELS.get(k, k) }}</legend>
       {% for L in langs %}
       <div class="lang-block">
         <label class="lchip">{{ L }}</label>
-        {% set st = styles[k][L] %}
+        {% set st = styles.get(k, {}).get(L, {}) %}
         <textarea name="{{ k }}__{{ L }}" rows="{{ 3 if k in ['bio_heading','nl_heading','footer_text','logo_text','logo_sub'] else 5 }}">{{ vals[k].get(L, '') }}</textarea>
         {% if k in TEXT_KEYS %}
         <div class="sty-row">

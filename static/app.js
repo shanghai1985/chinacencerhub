@@ -23,9 +23,13 @@
   function toggleMenu(force) {
     const open = force !== undefined ? force : !ov.classList.contains('open');
     ov.classList.toggle('open', open);
+    ov.toggleAttribute('inert', !open);
+    btn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
     btn.parentElement.parentElement.classList.toggle('menu-open', open);
   }
+  ov.setAttribute('inert', '');
+  btn.setAttribute('aria-expanded', 'false');
   btn.addEventListener('click', () => toggleMenu());
   ov.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
   window.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });

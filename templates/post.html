@@ -24,11 +24,14 @@
     </div>
     {% endif %}
     <div class="p-body">
-      {% for para in (body or '').split('\n\n') %}{% if para.strip() %}<p>{{ para|rtbold }}</p>{% endif %}{% endfor %}
+      {% for para in (body or '').split('\n\n') %}{% if para.strip() %}
+      {% if para.strip().startswith('## ') %}<h2 class="p-h2">{{ para.strip()[3:]|rtbold }}</h2>
+      {% elif para.strip().startswith('### ') %}<h3 class="p-h3">{{ para.strip()[4:]|rtbold }}</h3>
+      {% else %}<p>{{ para|rtbold }}</p>{% endif %}{% endif %}{% endfor %}
     </div>
     {% if rt_disclaimer %}
     <div class="rt31-note">
-      {% if lang == 'zh' %}本文仅供患者教育与科普参考，不能替代医生的面诊与个体化治疗建议。具体治疗方案、检查安排与护理要求，请以您的主诊放疗团队意见为准。{% else %}This article is for patient education only and does not replace in-person medical consultation. Always follow the advice of your radiation oncology team.{% endif %}
+      {% if lang == 'zh' %}本文仅供患者教育与科普参考，不能替代医生的面诊与个体化治疗建议。具体治疗方案、检查安排与护理要求，请以您的主诊放疗团队意见为准。{% elif lang == 'ru' %}Эта статья предназначена только для просвещения пациентов и не заменяет очную консультацию врача и индивидуальные рекомендации. План лечения, обследования и уход согласуйте с вашей командой лучевой терапии.{% elif lang == 'vi' %}Bài viết này chỉ nhằm mục đích giáo dục bệnh nhân, không thay thế việc khám và tư vấn điều trị cá nhân của bác sĩ. Phác đồ điều trị, lịch kiểm tra và chăm sóc vui lòng theo hướng dẫn của đội ngũ xạ trị của bạn.{% else %}This article is for patient education only and does not replace in-person medical consultation. Always follow the advice of your radiation oncology team.{% endif %}
     </div>
     {% endif %}
     {% if related %}

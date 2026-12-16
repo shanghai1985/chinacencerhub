@@ -6,4 +6,5 @@ site-check-report*
 nohup.out
 edge-profile/
 _agents-skills/
+site.db
 codex-review/*.log

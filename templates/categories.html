@@ -6,40 +6,40 @@
   <!-- 面包屑（对齐 cancer.org：Home > All About Cancer） -->
   <nav class="ab31-crumbs" aria-label="breadcrumb">
     <a href="/">{{ t('home') }}</a><span>/</span>
-    <span class="ab31-crumb-cur">{% if lang == 'zh' %}肿瘤全解析{% else %}All About Cancer{% endif %}</span>
+    <span class="ab31-crumb-cur">{% if lang == 'zh' %}肿瘤全解析{% elif lang == 'ru' %}Всё о раке{% elif lang == 'vi' %}Tất cả về ung thư{% else %}All About Cancer{% endif %}</span>
   </nav>
 
   <!-- Hero：大标题 + 引言（译自 cancer.org/cancer.html） -->
   <div class="ab31-hero">
-    <h1>{% if lang == 'zh' %}肿瘤全解析{% else %}All About Cancer{% endif %}</h1>
-    <p>{% if lang == 'zh' %}约三分之一的人，在一生中的某个时刻会确诊癌症。如果您刚被诊断，或者您关心的人正面临癌症，这里为您提供解答、指引与支持。您还可以在这里了解癌症的病因，以及如何降低患癌风险——或在癌症更容易治疗的早期发现它。分类与内容参考美国癌症协会（ACS）官方目录并译为中文。{% else %}About 1 in 3 people will be diagnosed with cancer in their lifetime. If you've been recently diagnosed, or know someone who has, we're here with answers, guidance, and support. You'll also learn about the causes of cancer and what you can do to lower your risk of getting cancer or find it early, when it's easier to treat. Based on the American Cancer Society's official cancer type directory.{% endif %}</p>
+    <h1>{% if lang == 'zh' %}肿瘤全解析{% elif lang == 'ru' %}Всё о раке{% elif lang == 'vi' %}Tất cả về ung thư{% else %}All About Cancer{% endif %}</h1>
+    <p>{% if lang == 'zh' %}约三分之一的人，在一生中的某个时刻会确诊癌症。如果您刚被诊断，或者您关心的人正面临癌症，这里为您提供解答、指引与支持。您还可以在这里了解癌症的病因，以及如何降低患癌风险——或在癌症更容易治疗的早期发现它。分类与内容参考美国癌症协会（ACS）官方目录并译为中文。{% elif lang == 'ru' %}Примерно у одного из трёх людей в течение жизни будет диагностирован рак. Если диагноз поставлен вам или вашим близким, здесь вы найдёте ответы, рекомендации и поддержку. Вы также узнаете о причинах рака и о том, как снизить риск его развития — или обнаружить его рано, когда лечение наиболее эффективно. Классификация и материалы основаны на официальном каталоге Американского онкологического общества (ACS).{% elif lang == 'vi' %}Khoảng một phần ba số người sẽ được chẩn đoán ung thư trong cuộc đời. Nếu bạn vừa được chẩn đoán, hoặc người thân của bạn đang đối mặt với ung thư, đây là nơi cung cấp câu trả lời, hướng dẫn và sự đồng hành. Bạn cũng sẽ hiểu về nguyên nhân gây ung thư và cách giảm nguy cơ mắc bệnh — hoặc phát hiện sớm khi ung thư dễ điều trị hơn. Danh mục và nội dung dựa trên thư mục chính thức của Hiệp hội Ung thư Hoa Kỳ (ACS).{% else %}About 1 in 3 people will be diagnosed with cancer in their lifetime. If you've been recently diagnosed, or know someone who has, we're here with answers, guidance, and support. You'll also learn about the causes of cancer and what you can do to lower your risk of getting cancer or find it early, when it's easier to treat. Based on the American Cancer Society's official cancer type directory.{% endif %}</p>
   </div>
 
   <!-- 查找肿瘤类型：搜索框 + 最常见肿瘤（对齐 cancer.org「Find your cancer type」） -->
   <section class="ab31-find">
     <div class="ab31-find-l">
-      <h2>{% if lang == 'zh' %}查找肿瘤类型{% else %}Find your cancer type{% endif %}</h2>
+      <h2>{% if lang == 'zh' %}查找肿瘤类型{% elif lang == 'ru' %}Найдите ваш тип рака{% elif lang == 'vi' %}Tìm loại ung thư của bạn{% else %}Find your cancer type{% endif %}</h2>
       <div class="ab31-search">
         <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2"/></svg>
         <input id="ab31q" type="text" autocomplete="off"
-               placeholder="{% if lang == 'zh' %}输入癌种名称，即时筛选下方全部列表（中英文均可）{% else %}Type a cancer name to filter the list below{% endif %}">
+               placeholder="{% if lang == 'zh' %}输入癌种名称，即时筛选下方全部列表（中英文均可）{% elif lang == 'ru' %}Введите название рака для фильтрации списка{% elif lang == 'vi' %}Nhập tên ung thư để lọc danh sách bên dưới{% else %}Type a cancer name to filter the list below{% endif %}">
       </div>
-      <p class="ab31-hint">{% if lang == 'zh' %}如未找到您要查找的类型，它可能以其他名称收录。更多罕见肿瘤、特殊亚型与癌前病变，将在罕见肿瘤专题中补充。{% else %}If you don't see your type listed, it might be covered under a different name. Rare cancers, subtypes, and pre-cancers are covered in the rare cancers section.{% endif %}</p>
-      <a class="ab31-btn" href="#acs-types">{% if lang == 'zh' %}浏览全部肿瘤类型{% else %}Explore Cancer Types{% endif %}</a>
+      <p class="ab31-hint">{% if lang == 'zh' %}如未找到您要查找的类型，它可能以其他名称收录。更多罕见肿瘤、特殊亚型与癌前病变，将在罕见肿瘤专题中补充。{% elif lang == 'ru' %}Если вы не нашли нужный тип, возможно, он указан под другим названием. Редкие опухоли, подтипы и предраковые состояния будут добавлены в разделе редких опухолей.{% elif lang == 'vi' %}Nếu bạn không thấy loại ung thư cần tìm, nó có thể được liệt kê dưới tên khác. Ung thư hiếm, phân nhóm và tiền ung thư sẽ được bổ sung trong chuyên mục ung thư hiếm.{% else %}If you don't see your type listed, it might be covered under a different name. Rare cancers, subtypes, and pre-cancers are covered in the rare cancers section.{% endif %}</p>
+      <a class="ab31-btn" href="#acs-types">{% if lang == 'zh' %}浏览全部肿瘤类型{% elif lang == 'ru' %}Все типы опухолей{% elif lang == 'vi' %}Xem tất cả các loại ung thư{% else %}Explore Cancer Types{% endif %}</a>
     </div>
     <div class="ab31-find-r">
-      <h2>{% if lang == 'zh' %}最常见肿瘤{% else %}Most common cancers{% endif %}</h2>
+      <h2>{% if lang == 'zh' %}最常见肿瘤{% elif lang == 'ru' %}Самые распространённые опухоли{% elif lang == 'vi' %}Ung thư phổ biến nhất{% else %}Most common cancers{% endif %}</h2>
       <ul class="ab31-common">
         {% for c in common %}
         <li><a href="/cancer/{{ c.slug }}">{{ c.name }}</a></li>
         {% endfor %}
       </ul>
-      <a class="ab31-all" href="#acs-types">{% if lang == 'zh' %}查看全部 {{ total_types }} 种肿瘤类型{% else %}All {{ total_types }} cancer types{% endif %}</a>
+      <a class="ab31-all" href="#acs-types">{% if lang == 'zh' %}查看全部 {{ total_types }} 种肿瘤类型{% elif lang == 'ru' %}Все {{ total_types }} типов опухолей{% elif lang == 'vi' %}Tất cả {{ total_types }} loại ung thư{% else %}All {{ total_types }} cancer types{% endif %}</a>
     </div>
   </section>
 
   <div id="ab31-none" class="ab31-none" hidden>
-    {% if lang == 'zh' %}没有匹配的癌种，请换个关键词试试。{% else %}No matching cancer type. Try another keyword.{% endif %}
+    {% if lang == 'zh' %}没有匹配的癌种，请换个关键词试试。{% elif lang == 'ru' %}Ничего не найдено. Попробуйте другое ключевое слово.{% elif lang == 'vi' %}Không tìm thấy loại ung thư phù hợp. Hãy thử từ khóa khác.{% else %}No matching cancer type. Try another keyword.{% endif %}
   </div>
 
   <!-- 按身体系统浏览：分区块卡片网格（对齐 cancer.org 各主题区块） -->
@@ -52,7 +52,7 @@
           <h2><a href="/category/{{ c.slug }}">{{ c.name }}</a></h2>
           {% if c.descr %}<p>{{ c.descr }}</p>{% endif %}
         </div>
-        <span class="ab31-sec-count">{{ c.count }} {% if lang == 'zh' %}种癌症{% else %}cancer types{% endif %}</span>
+        <span class="ab31-sec-count">{{ c.count }} {% if lang == 'zh' %}种癌症{% elif lang == 'ru' %}типов рака{% elif lang == 'vi' %}loại ung thư{% else %}cancer types{% endif %}</span>
       </div>
       <div class="ab31-cards">
         {% for ty in c.types %}
@@ -62,7 +62,7 @@
         </a>
         {% endfor %}
       </div>
-      <a class="ab31-sec-more" href="/category/{{ c.slug }}">{% if lang == 'zh' %}探索{{ c.name }}{% else %}Explore {{ c.name }}{% endif %}</a>
+      <a class="ab31-sec-more" href="/category/{{ c.slug }}">{% if lang == 'zh' %}探索{{ c.name }}{% elif lang == 'ru' %}Подробнее: {{ c.name }}{% elif lang == 'vi' %}Tìm hiểu {{ c.name }}{% else %}Explore {{ c.name }}{% endif %}</a>
     </section>
     {% endfor %}
   </div>
@@ -72,10 +72,10 @@
   <section class="ab31-sec ab31-yp" data-sec>
     <div class="ab31-sec-head">
       <div class="ab31-sec-meta">
-        <h2>{% if lang == 'zh' %}年轻人群癌症{% else %}Cancer in Younger People{% endif %}</h2>
-        <p>{% if lang == 'zh' %}儿童与青少年、年轻成人所患的癌症类型与诊疗需求有其特殊性，ACS 设有专门专题。{% else %}Cancers in children and in adolescents & young adults have unique types and care needs, covered by dedicated ACS topics.{% endif %}</p>
+        <h2>{% if lang == 'zh' %}年轻人群癌症{% elif lang == 'ru' %}Рак у молодых{% elif lang == 'vi' %}Ung thư ở người trẻ{% else %}Cancer in Younger People{% endif %}</h2>
+        <p>{% if lang == 'zh' %}儿童与青少年、年轻成人所患的癌症类型与诊疗需求有其特殊性，ACS 设有专门专题。{% elif lang == 'ru' %}Виды рака у детей, подростков и молодых взрослых имеют свои особенности и требуют особого подхода — для них выделены отдельные темы.{% elif lang == 'vi' %}Các loại ung thư ở trẻ em, vị thành niên và người trẻ có đặc điểm và nhu cầu điều trị riêng, được biên soạn thành chuyên đề riêng.{% else %}Cancers in children and in adolescents & young adults have unique types and care needs, covered by dedicated ACS topics.{% endif %}</p>
       </div>
-      <span class="ab31-sec-count">{{ yp_cards | length }} {% if lang == 'zh' %}个专题{% else %}topics{% endif %}</span>
+      <span class="ab31-sec-count">{{ yp_cards | length }} {% if lang == 'zh' %}个专题{% elif lang == 'ru' %}тем{% elif lang == 'vi' %}chuyên đề{% else %}topics{% endif %}</span>
     </div>
     <div class="ab31-yp-grid">
       {% for y in yp_cards %}

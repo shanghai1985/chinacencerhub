@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — {{ s('logo_text') }}{% endblock %}
+{% block content %}
+<main class="wrap videos-page">
+  <section class="sec">
+    <div class="sec-head">
+      <h1 class="sec-h"><i class="dot"></i>{{ title }}</h1>
+      <a class="viewall" href="/">{{ t('back') }} ←</a>
+    </div>
+
+    {% if s('home_video') %}
+    <div class="vp-intro">
+      <video id="pageIntroVideo" controls playsinline preload="metadata" poster="{{ s('avatar')|mediaurl }}">
+        <source src="{{ home_video_src() }}">
+        {% for L in langs %}
+        <track kind="subtitles" srclang="{{ L.code }}" label="{{ L.name }}" src="{{ home_sub_src(L.code) }}"{% if L.code == lang %} default{% endif %}>
+        {% endfor %}
+      </video>
+      <div class="vp-intro-cap">
+        {% if s('home_video_title') %}<strong>{{ s('home_video_title') }}</strong>{% endif %}
+        {% if s('home_video_desc') %}<span>{{ s('home_video_desc') }}</span>{% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if videos %}
+    <div class="vp-grid">
+      {% for v in videos %}
+      <div class="vp-card" id="v{{ v.id }}">
+        <video controls playsinline preload="metadata" src="{{ v.src }}#t=0.1" poster=""></video>
+        <div class="vp-cap">
+          <strong>{{ v.title }}</strong>
+          {% if v.descr %}<span>{{ v.descr }}</span>{% endif %}
+          {% if v.duration %}<em>{{ v.duration }}</em>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">{{ t('no_videos') }}</p>
+    {% endif %}
+  </section>
+</main>
+<script>
+(function(){
+  var v = document.getElementById('pageIntroVideo');
+  if(!v) return;
+  var want = {{ lang|tojson }};
+  function activate(){
+    var tracks = v.textTracks;
+    if(!tracks) return;
+    for(var i=0;i<tracks.length;i++){
+      tracks[i].mode = (tracks[i].language === want) ? 'showing' : 'disabled';
+    }
+  }
+  if(v.readyState >= 1) activate();
+  else v.addEventListener('loadedmetadata', activate);
+  v.addEventListener('loadeddata', activate);
+  // 支持首页#vID定位后自动滚动到对应卡片
+  if(location.hash && location.hash.indexOf('#v') === 0){
+    var el = document.querySelector(location.hash);
+    if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'center'}); }, 200);
+  }
+})();
+</script>
+{% endblock %}
