@@ -5,11 +5,10 @@
   // Workers Builds 按仓库名把 Worker 命名为 chinacencerhub，故此处统一为该名字。
   "name": "chinacencerhub",
   "compatibility_date": "2026-12-16",
-  // 自定义域：部署时由 Cloudflare 自动创建 DNS 记录与证书，无需在控制台菜单里手工添加。
-  // 若报域名已被占用，需先在旧 Pages 项目的 Custom domains 里移除 chinacancerhub.com。
-  "routes": [
-    { "pattern": "chinacancerhub.com", "custom_domain": true }
-  ],
+  // 自定义域暂由控制台绑定：chinacancerhub.com 目前仍挂在旧 Pages 项目上，
+  // 直接在配置里声明 custom_domain 会因已有 CNAME 冲突导致部署失败。
+  // 旧项目移除域名后，可恢复下面的配置实现自动绑定：
+  // "routes": [ { "pattern": "chinacancerhub.com", "custom_domain": true } ],
   "assets": {
     "directory": "./static-site",
     // 本站 1004 页均为「目录/index.html」结构，默认 auto-trailing-slash 即可正确路由
