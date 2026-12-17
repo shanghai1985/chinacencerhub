@@ -2,8 +2,14 @@
   // Cloudflare Workers 静态资产配置（纯静态站，无 Worker 脚本）
   // 本站 static-site/ 为预生成产物，云端无需构建命令。
   // 注意：name 必须与 Cloudflare 控制台里的项目名称一致。
-  "name": "chinacancerhub",
+  // Workers Builds 按仓库名把 Worker 命名为 chinacencerhub，故此处统一为该名字。
+  "name": "chinacencerhub",
   "compatibility_date": "2026-12-16",
+  // 自定义域：部署时由 Cloudflare 自动创建 DNS 记录与证书，无需在控制台菜单里手工添加。
+  // 若报域名已被占用，需先在旧 Pages 项目的 Custom domains 里移除 chinacancerhub.com。
+  "routes": [
+    { "pattern": "chinacancerhub.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./static-site",
     // 本站 1004 页均为「目录/index.html」结构，默认 auto-trailing-slash 即可正确路由
